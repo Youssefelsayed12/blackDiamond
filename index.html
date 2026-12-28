@@ -1953,7 +1953,7 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
     <div class="page" id="page-subs">
       <div class="page-header">
         <h2>📋 الاشتراكات</h2>
-        <p>اضغط على أي صف لعرض التفاصيل والتعديل</p>
+        <p>مسجلين جديد · شغالين عليهم · ملغيين — كل تسجيل في صف لوحده. اضغط على أي صف للتفاصيل والتعديل</p>
       </div>
 
       <!-- Stats -->
@@ -1980,26 +1980,28 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
         </div>
       </div>
 
-      <!-- Table -->
-      <div class="card" style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>السيرفر / العميل</th>
-              <th>رأس المال</th>
-              <th>الحالة</th>
-              <th>التاريخ</th>
-              <th>عدد الاشتراكات</th>
-              <th>تحصيل</th>
-              <th>إجراء</th>
-            </tr>
-          </thead>
-          <tbody id="subsTable">
-            <tr><td colspan="8"><div class="empty-state"><div class="icon">📋</div><p>جاري التحميل...</p></div></td></tr>
-          </tbody>
-        </table>
+      <!-- 3 أعمدة جانب لجنب: مسجلين جديد / شغالين عليهم / ملغيين -->
+      <div class="subs-cols">
+        <section class="subs-col subs-col--new">
+          <header class="subs-col-head"><span>🆕 مسجلين جديد</span><span class="subs-col-count" id="subsCountNew">0</span></header>
+          <div class="subs-col-body" id="subsColNew">
+            <div class="empty-state" style="padding:18px 8px;"><div class="icon">⏳</div><p>جاري التحميل...</p></div>
+          </div>
+        </section>
+        <section class="subs-col subs-col--work">
+          <header class="subs-col-head"><span>⚙️ شغالين عليهم</span><span class="subs-col-count" id="subsCountWork">0</span></header>
+          <div class="subs-col-body" id="subsColWork">
+            <div class="empty-state" style="padding:18px 8px;"><div class="icon">⏳</div><p>جاري التحميل...</p></div>
+          </div>
+        </section>
+        <section class="subs-col subs-col--cancel">
+          <header class="subs-col-head"><span>🚫 ملغيين</span><span class="subs-col-count" id="subsCountCancel">0</span></header>
+          <div class="subs-col-body" id="subsColCancel">
+            <div class="empty-state" style="padding:18px 8px;"><div class="icon">⏳</div><p>جاري التحميل...</p></div>
+          </div>
+        </section>
       </div>
+      <div id="subsDupNote" style="display:none;font-size:12px;color:#e0a96d;margin-top:12px;line-height:1.7;"></div>
       <div id="subsWaitingNote" style="display:none;font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7;"></div>
 
       <!-- سجل الاشتراكات الشهري -->
@@ -2525,6 +2527,7 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
         <option value="active">✅ نشط</option>
         <option value="expired">❌ منتهي</option>
         <option value="rejected">🚫 مرفوض</option>
+        <option value="cancelled">🚫 ملغي</option>
       </select>
     </div>
     <div class="form-group">
@@ -4905,7 +4908,7 @@ function exportSubscriptionsPDF() {
   const date = new Date().toLocaleDateString('ar-EG');
   const subs = state.subscriptions || [];
 
-  const statusLabel = s => s==='active' ? '✅ نشط' : s==='pending' ? '⏳ قيد المراجعة' : s==='rejected' ? '🚫 مرفوض' : '❌ منتهي';
+  const statusLabel = s => s==='active' ? '✅ نشط' : s==='pending' ? '⏳ قيد المراجعة' : s==='rejected' ? '🚫 مرفوض' : (s==='cancelled' ? '🚫 ملغي' : '❌ منتهي');
 
   let body = `
     <h2>💰 الاشتراكات (${subs.length})</h2>
@@ -5918,6 +5921,43 @@ function handleScreenshotDrop(e) {
   e.currentTarget.style.borderColor = 'rgba(213,196,174,.3)';
 }
 
+// ===== منع تكرار الاشتراك: نفس (رقم الحساب + الباسورد + السيرفر) مينفعش يتسجل مرتين =====
+// رقم الحساب والباسورد مشفّرين في الداتابيز ومحدش بيقراهم من المتصفح، فالمقارنة الحقيقية
+// لازم تحصل على السيرفر. الصفحة هنا: (1) بتسأل السيرفر قبل الإرسال لو الفحص متاح،
+// (2) وبتفهم رد الرفض وقت إنشاء الاشتراك نفسه (duplicate_account) وتعرض رسالة عربي واضحة.
+function _bdDupMessage(){
+  return '⚠️ الحساب ده مسجل بالفعل بنفس البيانات (رقم الحساب + الباسورد + السيرفر) — مينفعش يعمل اشتراك تاني. لو البيانات مختلفة (سيرفر أو باسورد تاني) عدّلها وجرّب تاني.';
+}
+function _bdIsDupError(e){
+  if (!e) return false;
+  const code = String(e.code || '');
+  const msg  = String(e.message || '');
+  if (code === 'duplicate_account' || code === 'duplicate_subscription' || code === 'already_registered') return true;
+  if (e.status === 409) return true;
+  return /duplicate|already registered|مسجل بالفعل|مسجل من قبل/i.test(msg);
+}
+async function _bdCheckSubDuplicate(accountId, password, serverName){
+  try {
+    const d = await bdSecure('check_subscription_dup', { accountId, password, serverName });
+    if (!d) return false;
+    if (d.duplicate === true || d.exists === true) return true;
+    if (d.ok === false && (d.error === 'duplicate_account' || d.error === 'duplicate_subscription')) return true;
+    return false;
+  } catch (e) {
+    // لو السيرفر بيرد بـ409/duplicate_account يبقى ده تكرار حقيقي
+    if (e && (e.code === 'duplicate_account' || e.code === 'duplicate_subscription' || e.status === 409)) return true;
+    return false;   // الفحص مش متاح على السيرفر → بنكمل، والمنع بيحصل وقت إنشاء الاشتراك
+  }
+}
+function _bdShowDupError(){
+  const e1 = document.getElementById('subError');
+  if (e1) { e1.textContent = _bdDupMessage(); e1.style.display = 'block'; }
+  const e2 = document.getElementById('subStep2Error');
+  if (e2) { e2.style.display = 'none'; e2.textContent = ''; }
+  window._subSentKey = null;
+  subShowStep(1);
+}
+
 async function submitSubscription() {
   // الخطوة 1: مجرد تحقق وحفظ مؤقت في الذاكرة — الإرسال الفعلي للسيرفر بيتم في آخر خطوة بيانات
   const accountId  = document.getElementById('subAccountId').value.trim();
@@ -5931,6 +5971,14 @@ async function submitSubscription() {
   if (!serverName) { errEl.textContent='⚠️ أدخل اسم السيرفر'; errEl.style.display='block'; return; }
   if (!password)   { errEl.textContent='⚠️ أدخل الرقم السري'; errEl.style.display='block'; return; }
   if (balance < 50){ errEl.textContent='⚠️ الحد الأدنى للإيداع $50'; errEl.style.display='block'; return; }
+
+  // ✅ منع التكرار: نفس رقم الحساب + الباسورد + السيرفر مينفعش يعمل اشتراك تاني
+  const dupFound = await _bdCheckSubDuplicate(accountId, password, serverName);
+  if (dupFound) {
+    errEl.textContent = _bdDupMessage();
+    errEl.style.display = 'block';
+    return;
+  }
 
   window._subData = { accountId, serverName, password, balance };
   window._subSentKey = null;
@@ -5973,6 +6021,8 @@ async function submitPersonalInfo() {
       });
       window._subSentKey = sentKey;
     } catch (e) {
+      // ✅ رفض السيرفر للتكرار (نفس رقم الحساب + الباسورد + السيرفر)
+      if (_bdIsDupError(e)) { _bdShowDupError(); return; }
       showE(e.code === 'rate_limited'
         ? '⚠️ تجاوزت الحد المسموح من الطلبات — حاول بعد قليل'
         : '⚠️ تعذّر إرسال الطلب — تحقق من الاتصال وحاول مرة ثانية');
@@ -6116,10 +6166,133 @@ async function bdFilterCompletedSubs(rows){
   return all.filter(r => done.has(r.account_id_hash || String(r.id)));
 }
 
+// ===== أعمدة صفحة الاشتراكات: مسجلين جديد / شغالين عليهم / ملغيين =====
+// كل تسجيل بيظهر في صف لوحده — مفيش تجميع بحساب واحد ولا عمود «عدد الاشتراكات».
+function _bdSubStatusKey(r){
+  const st = String((r && r.status) || '').toLowerCase().trim();
+  if (st === 'active' || st === 'نشط') return 'active';
+  if (st === 'cancelled' || st === 'canceled' || st === 'rejected' || st === 'expired' || st === 'ملغي') return 'cancelled';
+  return 'pending';
+}
+function _bdSubColKey(r){
+  const st = _bdSubStatusKey(r);
+  return st === 'active' ? 'work' : (st === 'cancelled' ? 'cancel' : 'new');
+}
+const BD_SUB_COLS = [
+  { key:'new',    el:'subsColNew',    countEl:'subsCountNew',    icon:'🆕', empty:'مفيش تسجيلات جديدة' },
+  { key:'work',   el:'subsColWork',   countEl:'subsCountWork',   icon:'⚙️', empty:'مفيش حد شغالين عليه دلوقتي' },
+  { key:'cancel', el:'subsColCancel', countEl:'subsCountCancel', icon:'🚫', empty:'مفيش اشتراكات ملغية' }
+];
+const BD_SUB_BADGE = {
+  pending:   { label:'🆕 مسجل جديد',   color:'var(--gold)' },
+  active:    { label:'⚙️ شغالين عليه', color:'var(--green)' },
+  cancelled: { label:'🚫 ملغي',        color:'var(--red)' }
+};
+let _bdSubsEmptyMsg = '';
+
+function _bdSubItemHTML(r, ctx){
+  const hash   = r.account_id_hash || String(r.id);
+  const stKey  = _bdSubStatusKey(r);
+  const badge  = BD_SUB_BADGE[stKey] || BD_SUB_BADGE.pending;
+  const gCount = ctx.counts[hash] || 1;
+  const collected = ctx.collected[hash] || 0;
+  const remaining = gCount - collected;
+  const isLeader  = String(ctx.leader[hash]) === String(r.id);
+  const clientName = (r.client_name && r.client_name !== '🔒 مشفر') ? r.client_name : '';
+  const label = esc(clientName || r.server_name || '');
+  const balance = Number(r.balance) || 0;
+  const dateTxt = r.created_at ? formatDate(String(r.created_at).split('T')[0]) : '—';
+  const days = parseInt(r.subscription_days, 10) || 0;
+
+  let collectBtn = '';
+  if (isLeader && remaining > 0) {
+    collectBtn = `<button class="btn btn-green btn-sm"
+        data-hash="${hash}" data-count="${gCount}" data-collected="${collected}" data-label="${label}"
+        onclick="openCollectModal(this.dataset.hash,this.dataset.count,this.dataset.collected,this.dataset.label)"
+        style="white-space:nowrap;">💰 تحصيل${remaining < gCount ? ` (${remaining} متبقي)` : ''}</button>`;
+  } else if (isLeader) {
+    collectBtn = `<button class="btn btn-sm" disabled style="background:rgba(180,163,149,.15);color:#b4a395;border:1px solid #374151;cursor:not-allowed;white-space:nowrap;">✅ تم التحصيل</button>`;
+  }
+
+  let moveBtn = '';
+  if (stKey === 'pending') {
+    moveBtn = `<button class="btn btn-ghost btn-sm" onclick="_bdMoveSub(${r.id},'active')" title="انقله لعمود شغالين عليهم">⚙️ ابدأ العمل</button>`;
+  } else if (stKey === 'active') {
+    moveBtn = `<button class="btn btn-ghost btn-sm" onclick="_bdMoveSub(${r.id},'cancelled')" title="انقله لعمود ملغيين">🚫 إلغاء</button>`;
+  } else {
+    moveBtn = `<button class="btn btn-ghost btn-sm" onclick="_bdMoveSub(${r.id},'active')" title="رجّعه لعمود شغالين عليهم">↩️ رجّعه</button>`;
+  }
+
+  return `
+    <div class="subs-item" onclick="openEditSub(${r.id},'${hash}')">
+      <div class="subs-item-top">
+        <div class="subs-item-title">${esc(r.server_name || '—')}</div>
+        <span class="subs-badge" style="background:${badge.color}22;color:${badge.color};">${badge.label}</span>
+      </div>
+      ${clientName ? `<div class="subs-item-row">👤 ${esc(clientName)}</div>` : ''}
+      ${r.client_phone ? `<div class="subs-item-row">📱 ${esc(r.client_phone)}</div>` : ''}
+      <div class="subs-item-meta">
+        <span>💵 <b>$${balance.toLocaleString()}</b></span>
+        <span>📅 ${dateTxt}</span>
+        <span>🗓 ${days} يوم</span>
+      </div>
+      ${gCount > 1 ? `<div class="subs-item-dup">🔗 نفس الحساب مسجل ${gCount} مرات — كل تسجيل في صف لوحده</div>` : ''}
+      <div class="subs-item-actions" onclick="event.stopPropagation();">
+        ${collectBtn}
+        ${moveBtn}
+        <button class="btn btn-red btn-sm" onclick="deleteSubscription(${r.id})" title="حذف التسجيل ده">🗑</button>
+        ${gCount > 1 ? `<button class="btn btn-red btn-sm" onclick="deleteSubscriptionGroup('${hash}',[${ctx.ids[hash].join(',')}])" title="حذف كل تسجيلات الحساب">🗑 الكل (${gCount})</button>` : ''}
+      </div>
+    </div>`;
+}
+
+function _bdRenderSubCols(rows){
+  const counts = {}, collected = {}, leader = {}, ids = {};
+  rows.forEach(r => {
+    const k = r.account_id_hash || String(r.id);
+    counts[k] = (counts[k] || 0) + 1;
+    collected[k] = (collected[k] || 0) + (parseInt(r.collected_count, 10) || 0);
+    (ids[k] = ids[k] || []).push(r.id);
+    if (leader[k] === undefined || (parseInt(r.id, 10) || 0) > (parseInt(leader[k], 10) || 0)) leader[k] = r.id;
+  });
+  const ctx = { counts, collected, leader, ids };
+  const byCol = { new:[], work:[], cancel:[] };
+  rows.forEach(r => byCol[_bdSubColKey(r)].push(r));
+  Object.keys(byCol).forEach(k => byCol[k].sort((a,b) => (parseInt(b.id,10)||0) - (parseInt(a.id,10)||0)));
+
+  BD_SUB_COLS.forEach(col => {
+    const box = document.getElementById(col.el);
+    const cnt = document.getElementById(col.countEl);
+    const list = byCol[col.key];
+    if (cnt) cnt.textContent = list.length;
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = `<div class="empty-state" style="padding:18px 8px;"><div class="icon">${col.icon}</div><p>${esc(_bdSubsEmptyMsg || col.empty)}</p></div>`;
+    } else {
+      box.innerHTML = list.map(r => _bdSubItemHTML(r, ctx)).join('');
+    }
+  });
+
+  // تنبيه: فيه حسابات مسجلة أكتر من مرة (كل تسجيل ظاهر لوحده)
+  const dupAccounts = Object.keys(counts).filter(k => counts[k] > 1).length;
+  const note = document.getElementById('subsDupNote');
+  if (note) {
+    if (dupAccounts > 0) {
+      note.style.display = 'block';
+      note.textContent = `⚠️ ${dupAccounts} حساب مسجل أكتر من مرة — كل تسجيل ظاهر في صفه لوحده، وتقدر تحذف الزيادة بس.`;
+    } else {
+      note.style.display = 'none';
+      note.textContent = '';
+    }
+  }
+}
+
 async function loadSubscriptions() {
-  const tbody = document.getElementById('subsTable');
-  if (!tbody) return;
-  tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">⏳</div><p>جاري التحميل...</p></div></td></tr>`;
+  if (!document.getElementById('subsColNew')) return;
+  BD_SUB_COLS.forEach(col => {
+    const box = document.getElementById(col.el);
+    if (box) box.innerHTML = '<div class="empty-state" style="padding:18px 8px;"><div class="icon">⏳</div><p>جاري التحميل...</p></div>';
+  });
   showLoading(true);
   const rows = await sbGet('subscriptions', '');
   showLoading(false);
@@ -6129,89 +6302,22 @@ async function loadSubscriptions() {
   // ✅ الصفحة بتعرض العملاء المكتملين بس: البيانات محفوظة + الدفع متحقق منه
   const shownRows = await bdFilterCompletedSubs(rows);
   const total    = shownRows.length;
-  const pending  = shownRows.filter(r=>r.status==='pending').length;
-  const active   = shownRows.filter(r=>r.status==='active').length;
+  const pending  = shownRows.filter(r=>_bdSubColKey(r)==='new').length;
+  const active   = shownRows.filter(r=>_bdSubColKey(r)==='work').length;
   const uniqueAcc = new Set(shownRows.map(r=>r.account_id_hash||r.id)).size;
-  document.getElementById('subsStatTotal').textContent    = total;
-  document.getElementById('subsStatPending').textContent  = pending;
-  document.getElementById('subsStatActive').textContent   = active;
-  document.getElementById('subsStatAccounts').textContent = uniqueAcc;
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('subsStatTotal', total);
+  setTxt('subsStatPending', pending);
+  setTxt('subsStatActive', active);
+  setTxt('subsStatAccounts', uniqueAcc);
 
-  if (shownRows.length === 0) {
-    const _msg = rows.length === 0 ? 'لا توجد اشتراكات بعد' : 'مفيش عملاء مكتملين لسه — الطلبات اللي مستنية الدفع مش بتظهر هنا';
-    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">📋</div><p>${_msg}</p></div></td></tr>`;
-    return;
-  }
+  _bdSubsEmptyMsg = (!rows || rows.length === 0)
+    ? 'لا توجد اشتراكات بعد'
+    : 'مفيش عملاء مكتملين لسه — الطلبات اللي مستنية الدفع مش بتظهر هنا';
 
-  // Group by account_id_hash
-  const grouped = {};
-  shownRows.forEach(r => {
-    const key = r.account_id_hash || String(r.id);
-    if (!grouped[key]) grouped[key] = [];
-    grouped[key].push(r);
-  });
+  _bdRenderSubCols(shownRows);
 
-  const statusColor = { pending:'var(--gold)', active:'var(--green)', expired:'var(--red)', rejected:'var(--red)' };
-  const statusLabel = { pending:'⏳ قيد المراجعة', active:'✅ نشط', expired:'❌ منتهي', rejected:'🚫 مرفوض' };
-
-    // Build history grid
   const historyEl = document.getElementById('subsHistoryGrid');
-
-  tbody.innerHTML = Object.entries(grouped).map(([hash, subs], gi) => {
-    const latest = subs[0];
-    const count  = subs.length;
-    const activeCount = subs.filter(s=>s.status==='active').length;
-    const _unit = Number(latest.price_usd) > 0 ? Number(latest.price_usd) : null;
-    const totalUSD = _unit ? count * _unit : null;
-    const clientLabel = esc(latest.client_name || latest.server_name || '');
-    return `
-    <tr style="transition:background .15s;"
-        onmouseover="this.style.background='rgba(213,196,174,0.05)'"
-        onmouseout="this.style.background=''">
-      <td style="cursor:pointer;" onclick="openEditSub(${latest.id},'${hash}')">${gi+1}</td>
-      <td style="font-size:13px;font-weight:600;cursor:pointer;" onclick="openEditSub(${latest.id},'${hash}')">
-        ${esc(latest.server_name)}
-        ${latest.client_name ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">👤 ${esc(latest.client_name)}</div>` : ''}
-        ${latest.client_phone ? `<div style="font-size:11px;color:var(--muted);">📱 ${esc(latest.client_phone)}</div>` : ''}
-      </td>
-      <td style="color:var(--green);font-weight:800;cursor:pointer;" onclick="openEditSub(${latest.id},'${hash}')">$${(latest.balance||0).toLocaleString()}</td>
-      <td style="cursor:pointer;" onclick="openEditSub(${latest.id},'${hash}')">
-        <span style="display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;
-              background:${statusColor[latest.status]||'var(--muted)'}22;
-              color:${statusColor[latest.status]||'var(--muted)'};">
-          ${esc(statusLabel[latest.status]||latest.status)}
-        </span>
-      </td>
-      <td style="color:var(--muted);font-size:12px;cursor:pointer;" onclick="openEditSub(${latest.id},'${hash}')">${latest.created_at?formatDate(latest.created_at.split('T')[0]):'—'}</td>
-      <td>
-        <div style="font-weight:800;font-size:13px;">
-          ${totalUSD !== null ? `${count} × $${_unit} = <span style="color:var(--gold);">$${totalUSD.toLocaleString()}</span>` : `${count} اشتراك`}
-        </div>
-        <div style="font-size:11px;color:var(--muted);margin-top:2px;">📅 ${latest.subscription_days||0} يوم نشاط</div>
-      </td>
-      <td onclick="event.stopPropagation();">
-        ${(() => {
-          const collected = subs.reduce((a, s) => a + (s.collected_count || 0), 0);
-          const remaining = count - collected;
-          if (remaining <= 0) {
-            return `<button class="btn btn-sm" disabled
-              style="white-space:nowrap;background:rgba(180,163,149,.15);color:#b4a395;border:1px solid #374151;cursor:not-allowed;">
-              ✅ تم التحصيل
-            </button>`;
-          }
-          return `<button class="btn btn-green btn-sm"
-data-hash="${hash}" data-count="${count}" data-collected="${collected}" data-label="${clientLabel}"
-            onclick="openCollectModal(this.dataset.hash, this.dataset.count, this.dataset.collected, this.dataset.label)"
-            style="white-space:nowrap;">
-            💰 تحصيل ${remaining < count ? `(${remaining} متبقي)` : ''}
-          </button>`;
-        })()}
-      </td>
-      <td onclick="event.stopPropagation();">
-        <button class="btn btn-red btn-sm" onclick="deleteSubscriptionGroup('${hash}',${subs.map(s=>s.id).join(',') ? '['+subs.map(s=>s.id).join(',')+']' : '[]'})">🗑</button>
-      </td>
-    </tr>`;
-  }).join('');
 
   // Build monthly history grid
   if (historyEl) {
@@ -6307,7 +6413,7 @@ async function openEditSub(id, hash) {
   const sameAcc = state.subscriptions.filter(s => (s.account_id_hash || String(s.id)) === hash);
   const histEl  = document.getElementById('editSubHistory');
   if (sameAcc.length > 1) {
-    const statusLabel = { pending:'⏳', active:'✅', expired:'❌', rejected:'🚫' };
+    const statusLabel = { pending:'⏳', active:'✅', expired:'❌', rejected:'🚫', cancelled:'🚫' };
     histEl.innerHTML = `
       <div style="margin-bottom:16px;">
         <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">📅 تاريخ الاشتراكات لهذا الحساب (${sameAcc.length} اشتراك)</div>
@@ -6435,11 +6541,21 @@ async function saveSubEdit() {
 
   showLoading(true);
   const patchHeaders = { ...authHeaders(), 'Prefer': 'return=representation' };
-  const patchRes = await fetch(`${SB_URL}/subscriptions?id=eq.${id}`, {
+  let patchRes = await fetch(`${SB_URL}/subscriptions?id=eq.${id}`, {
     method: 'PATCH',
     headers: patchHeaders,
     body: JSON.stringify({ balance, profit_percentage: profitPct, status, notes, subscription_days: days })
   });
+  // لو الجدول مش بيقبل 'cancelled' بنحفظ 'rejected' — نفس عمود «ملغيين»
+  let savedStatus = status;
+  if (!patchRes.ok && status === 'cancelled') {
+    patchRes = await fetch(`${SB_URL}/subscriptions?id=eq.${id}`, {
+      method: 'PATCH',
+      headers: patchHeaders,
+      body: JSON.stringify({ balance, profit_percentage: profitPct, status: 'rejected', notes, subscription_days: days })
+    });
+    savedStatus = 'rejected';
+  }
   showLoading(false);
   const result = patchRes.ok;
 
@@ -6450,7 +6566,7 @@ async function saveSubEdit() {
   }
 
   const sub = state.subscriptions.find(s => s.id === id);
-  if (sub) { sub.balance=balance; sub.profit_percentage=profitPct; sub.status=status; sub.notes=notes; sub.subscription_days=days; }
+  if (sub) { sub.balance=balance; sub.profit_percentage=profitPct; sub.status=savedStatus; sub.notes=notes; sub.subscription_days=days; }
 
   closeModal('editSubModal');
   loadSubscriptions();
@@ -6529,6 +6645,29 @@ async function copySubField(cipher) {
   const plain = await decryptSubData(cipher);
   navigator.clipboard?.writeText(plain).then(()=>showToast('✅ تم النسخ'));
 }
+// نقل الاشتراك بين الأعمدة — لو الجدول مش بيقبل قيمة 'cancelled' بنستخدم 'rejected'
+// (الاتنين بيظهروا في عمود «ملغيين» بنفس الشكل) عشان الزرار مايفشلش أبداً.
+async function _bdPatchSubStatus(id, status){
+  try {
+    const res = await fetch(`${SB_URL}/subscriptions?id=eq.${id}`, {
+      method: 'PATCH',
+      headers: { ...authHeaders(), 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status })
+    });
+    return res.ok;
+  } catch (e) { return false; }
+}
+async function _bdMoveSub(id, status) {
+  showLoading(true);
+  let ok = await _bdPatchSubStatus(id, status);
+  if (!ok && status === 'cancelled') {
+    ok = await _bdPatchSubStatus(id, 'rejected');
+  }
+  showLoading(false);
+  if (ok) { loadSubscriptions(); showToast('✅ تم تحديث حالة الاشتراك'); }
+  else showToast('⚠️ فشل تحديث الحالة — حاول مرة ثانية');
+}
+
 async function updateSubStatus(id, status) {
   showLoading(true);
   const r = await sbPatch('subscriptions', id, { status });
@@ -6595,8 +6734,8 @@ function showClientPortal(data) {
   document.getElementById('clientPortal').style.display='block';
 
   document.getElementById('clientName').textContent = 'حساب: ' + sub.account_id;
-  const sm = {active:'✅ نشط',pending:'⏳ قيد المراجعة',expired:'❌ منتهي',rejected:'🚫 مرفوض'};
-  const sc = {active:'#00C896',pending:'#d5c4ae',expired:'#f87171',rejected:'#f87171'};
+  const sm = {active:'✅ نشط',pending:'⏳ قيد المراجعة',expired:'❌ منتهي',rejected:'🚫 مرفوض',cancelled:'🚫 ملغي'};
+  const sc = {active:'#00C896',pending:'#d5c4ae',expired:'#f87171',rejected:'#f87171',cancelled:'#f87171'};
   document.getElementById('clientStatus').innerHTML = `<span style="color:${sc[sub.status]||'#f7f0e6'}">${esc(sm[sub.status]||sub.status)}</span>`;
   document.getElementById('clientBalance').textContent = '$'+(sub.balance||0).toLocaleString();
   const days = sub.subscription_days || 0;
@@ -7761,6 +7900,32 @@ body:not(.role-admin) .stat-card.admin-only-stat{ display:none !important; }
 #employeeMonthlyTableEl td.emp-month-cell { min-width: 52px; }
 #employeeMonthlyTableEl td.emp-year-cell { min-width: 96px; }
 #employeeMonthlyTableEl .emp-secs { white-space: nowrap !important; }
+</style>
+
+<style id="bd-subs-cols">
+/* ===== صفحة الاشتراكات: 3 أعمدة جانب لجنب ===== */
+.subs-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:1100px){.subs-cols{grid-template-columns:1fr}}
+.subs-col{background:var(--card);border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;min-height:170px}
+.subs-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;font-size:13.5px;font-weight:800;color:var(--text);border-bottom:1px solid var(--border);background:rgba(255,255,255,.02)}
+.subs-col--new .subs-col-head{border-top:3px solid var(--gold)}
+.subs-col--work .subs-col-head{border-top:3px solid var(--green)}
+.subs-col--cancel .subs-col-head{border-top:3px solid var(--red)}
+.subs-col-count{min-width:26px;text-align:center;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:rgba(213,196,174,.14);color:var(--gold)}
+.subs-col--work .subs-col-count{background:rgba(34,197,94,.14);color:var(--green)}
+.subs-col--cancel .subs-col-count{background:rgba(239,68,68,.14);color:var(--red)}
+.subs-col-body{padding:10px;display:flex;flex-direction:column;gap:10px;max-height:72vh;overflow-y:auto}
+.subs-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+.subs-item:hover{border-color:rgba(213,196,174,.35);background:rgba(213,196,174,.04)}
+.subs-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.subs-item-title{font-size:13px;font-weight:800;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.subs-badge{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.subs-item-row{font-size:11.5px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subs-item-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.subs-item-meta b{color:var(--green);font-weight:800}
+.subs-item-dup{margin-top:7px;font-size:10.5px;color:#e0a96d;background:rgba(224,169,109,.1);border:1px solid rgba(224,169,109,.22);border-radius:8px;padding:4px 8px}
+.subs-item-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.subs-item-actions .btn{min-height:32px;padding:6px 10px !important;font-size:11.5px !important;border-radius:9px}
 </style>
 
 <div id="bdLightbox" onclick="if(event.target===this||event.target.className==='x'){this.classList.remove('on')}">
