@@ -8,7 +8,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://localhost capacitor://localhost; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.jsdelivr.net https://g.top4top.io https://cbfaybsuzjthuwftfuac.supabase.co; connect-src 'self' https://cbfaybsuzjthuwftfuac.supabase.co https://cdn.jsdelivr.net; base-uri 'self'; form-action 'self';">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-<title>نظام إدارة العملاء</title>
+<title>Black Diamond | بوت تداول الفوركس</title>
+<meta name="description" content="اشتراك بوت تداول فوركس مُدار على حسابك. باقات يومية وأسبوعية وشهرية، ومفيش أي نسبة أو عمولة على أرباحك.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Black Diamond">
+<meta property="og:title" content="Black Diamond | بوت تداول الفوركس">
+<meta property="og:description" content="اشتراك بوت تداول فوركس مُدار على حسابك. باقات يومية وأسبوعية وشهرية، ومفيش أي نسبة أو عمولة على أرباحك.">
+<meta property="og:image" content="https://youssefelsayed12.github.io/blackDiamond/logo.jpg">
+<meta property="og:url" content="https://youssefelsayed12.github.io/blackDiamond/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Black Diamond | بوت تداول الفوركس">
+<meta name="twitter:description" content="اشتراك بوت تداول فوركس مُدار على حسابك. باقات يومية وأسبوعية وشهرية، ومفيش أي نسبة أو عمولة على أرباحك.">
+<meta name="twitter:image" content="https://youssefelsayed12.github.io/blackDiamond/logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* لغة واحدة بس: العربي يخفي الإنجليزي والعكس */
@@ -924,6 +936,106 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
 }
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style id="bd-hero-fx">
+/* =====================================================================
+   BLACK DIAMOND — HERO CINEMATIC (v4)
+   خلفية حية جوه الهيرو + ظهور متتابع للكلام (kinetic type)
+   كل حاجة محصورة في #landingPage .bd-hero — مفيش لمس لأي قسم تاني
+   ===================================================================== */
+
+/* ---------- 1) الهيرو على كامل الشاشة ---------- */
+#landingPage .bd-hero{
+  position:relative;
+  display:flex;flex-direction:column;
+  min-height:calc(100vh - 76px);
+  min-height:calc(100dvh - 76px);
+  padding:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(120% 92% at 78% 6%,rgba(52,86,120,.26),transparent 62%),
+    radial-gradient(90% 72% at 6% 94%,rgba(159,196,222,.09),transparent 66%),
+    linear-gradient(180deg,#07090C 0%,#090C11 50%,#07090C 100%);
+}
+#landingPage .bd-hero-in{flex:1 1 auto;width:100%;position:relative;z-index:3}
+#landingPage .bd-hero > .strip{position:relative;z-index:3;width:100%}
+@media (max-width:900px){
+  #landingPage .bd-hero{min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px)}
+}
+
+/* ---------- 2) طبقات الخلفية ---------- */
+#landingPage .bd-hx-glow{
+  position:absolute;inset:-12%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(42% 38% at 76% 14%,rgba(159,196,222,.22),transparent 70%),
+    radial-gradient(38% 36% at 10% 84%,rgba(207,227,242,.10),transparent 72%),
+    radial-gradient(62% 50% at 46% -6%,rgba(52,86,120,.26),transparent 72%);
+  animation:bdHxDrift 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes bdHxDrift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-2.2%,1.6%,0) scale(1.07)}
+}
+#landingPage .bd-hx{
+  position:absolute;inset:0;z-index:1;display:block;
+  width:100%;height:100%;pointer-events:none;
+}
+#landingPage .bd-hx-vig{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(118% 88% at 50% 40%,transparent 36%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.74) 100%),
+    linear-gradient(180deg,rgba(7,9,12,.62) 0%,transparent 22%,transparent 64%,rgba(7,9,12,.84) 100%);
+}
+#landingPage .bd-hx-grain{
+  position:absolute;inset:-45%;z-index:2;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+  animation:bdHxGrain 7s steps(6) infinite;
+  will-change:transform;
+}
+@keyframes bdHxGrain{
+  0%{transform:translate3d(0,0,0)}
+  100%{transform:translate3d(-3%,2.5%,0)}
+}
+
+/* ---------- 3) ظهور الكلام بالتتابع ---------- */
+#landingPage .bd-kin .bd-hero-copy > *:not(h1){
+  animation:none!important;
+  opacity:0;
+  transform:translate3d(0,22px,0);
+  transition:opacity .85s var(--ease),transform .95s var(--ease);
+}
+#landingPage .bd-kin .bd-hero-copy > .bd-in{opacity:1;transform:none}
+
+#landingPage .bd-kin h1{
+  direction:ltr;text-align:right;unicode-bidi:isolate;
+  /* الجراديينت بقى على كل كلمة لوحدها — نشيله من الـh1 عشان ميفضلش أثر ثابت وقت الحركة */
+  background:none!important;
+}
+#landingPage .bd-kin h1 .bd-wm{
+  display:inline-block;overflow:hidden;vertical-align:bottom;
+  padding:.14em .05em .2em;margin:-.14em -.05em -.2em;
+}
+#landingPage .bd-kin h1 .bd-w{
+  display:inline-block;opacity:0;
+  transform:translate3d(0,112%,0);
+  background:linear-gradient(172deg,#FFFFFF 4%,#E6F1FA 34%,#AFCEE4 66%,#7FA3BF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity .7s ease;
+}
+#landingPage .bd-kin h1 .bd-w.bd-in{transform:none;opacity:1}
+
+/* ---------- 4) احترام prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  #landingPage .bd-hx-glow,
+  #landingPage .bd-hx-grain{animation:none!important;transform:none!important}
+  #landingPage .bd-kin .bd-hero-copy > *:not(h1),
+  #landingPage .bd-kin h1 .bd-w{
+    opacity:1!important;transform:none!important;transition:none!important;
+  }
+}
+</style>
 </head>
 <body class="lang-ar">
 
@@ -931,97 +1043,449 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
 <!-- ===== LANDING PAGE ===== -->
 <div id="landingPage">
 
+<div class="bd-aurora" aria-hidden="true"><i></i><i></i></div>
 
-<nav>
-  <div class="brand">
-    <div class="mark"><img src="logo.jpg" alt="Black Diamond"></div>
-    <div><b>BLACK DIAMOND</b><i>FOREX TRADING</i></div>
-  </div>
-  <div class="links"><a href="#how">الشروط</a><a href="#features">المميزات</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة الشائعة</a></div>
-  <div class="navr">
-    
-    <div class="ghost" onclick="openLoginModal()" style="cursor:pointer">دخول</div>
-    <div class="gold" onclick="openSubscribeModal()" style="cursor:pointer">اشترك</div>
+<nav class="bd-nav" id="bdNav">
+  <div class="bd-nav-in">
+    <a class="brand" href="#bdHero" aria-label="Black Diamond">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M12 2.6 20.4 9 12 21.4 3.6 9z"/><path d="M3.6 9h16.8M12 2.6 8.4 9l3.6 12.4M12 2.6 15.6 9 12 21.4"/></svg><img src="logo.jpg" alt="Black Diamond" onerror="this.remove()"></span>
+      <span class="brand-tx"><b>BLACK DIAMOND</b><i>FOREX TRADING</i></span>
+    </a>
+    <div class="links">
+      <a href="#bdSteps">إزاي بيشتغل</a>
+      <a href="#features">المميزات</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#how">الشروط</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#bdViewAcc" id="bdNavViewAcc" style="display:none">حسابات المشاهدة</a>
+    </div>
+    <div class="navr">
+      <div class="bd-ghost" onclick="openLoginModal()" style="cursor:pointer">دخول</div>
+      <div class="bd-gold" onclick="openSubscribeModal()" style="cursor:pointer">اشترك الآن</div>
+    </div>
   </div>
 </nav>
 
-<div class="hero">
-  <div>
-    <div class="eyebrow">✦ نظام تداول آلي احترافي</div>
-    <h1>Black Diamond</h1>
-    <div class="sub">FOREX TRADING</div>
-    <p class="lead">بوت فوركس ذكي يعمل على MetaTrader 5، يتداول بدلاً عنك على مدار الساعة بدقة واحترافية عالية.</p>
-    <div class="ctas">
-      <div class="cta1" onclick="openSubscribeModal()" style="cursor:pointer">اشترك الآن — من <span data-bdprice="day">$29</span>/<span data-bdperiod="day">يوم</span></div>
-      <a class="cta2" href="#how">الشروط والأحكام</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="bdRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#F7FBFF"/><stop offset="55%" stop-color="#CFE3F2"/><stop offset="100%" stop-color="#7FA6C2"/>
+  </linearGradient>
+  <linearGradient id="bdAreaGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#9FC4DE" stop-opacity=".34"/><stop offset="100%" stop-color="#9FC4DE" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="bdLineGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#6F92AE"/><stop offset="60%" stop-color="#CFE3F2"/><stop offset="100%" stop-color="#F7FBFF"/>
+  </linearGradient>
+</defs></svg>
+
+<header class="bd-hero" id="bdHero">
+  <div class="bd-hx-glow" aria-hidden="true"></div>
+  <canvas class="bd-hx" id="bdHeroFx" aria-hidden="true"></canvas>
+  <div class="bd-hx-vig" aria-hidden="true"></div>
+  <div class="bd-hx-grain" aria-hidden="true"></div>
+  <div class="bd-hero-in">
+    <div class="bd-hero-copy">
+      <div class="eyebrow"><i></i>نظام تداول آلي احترافي</div>
+      <h1>Black Diamond</h1>
+      <div class="sub">FOREX TRADING</div>
+      <p class="lead">بوت فوركس ذكي يعمل على MetaTrader 5، يتداول بدلاً عنك على مدار الساعة بدقة واحترافية عالية.</p>
+      <div class="ctas">
+        <div class="cta1" onclick="openSubscribeModal()" style="cursor:pointer">اشترك الآن — من <span data-bdprice="day">$29</span>/<span data-bdperiod="day">يوم</span></div>
+        <a class="cta2" href="#bdSteps">إزاي بيشتغل</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>يعمل على MT5</span>
+        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>دعم فني 24/7</span>
+        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>إدارة مخاطر تلقائية</span>
+      </div>
     </div>
-    <div class="trust">
-      <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>يعمل على MT5</span>
-      <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>دعم فني 24/7</span>
-      <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>إدارة مخاطر تلقائية</span>
+    <div class="bd-hero-visual">
+      <div class="bd-gemwrap" aria-hidden="true">
+        <svg class="bd-gem" viewBox="0 0 420 440">
+          <defs>
+            <linearGradient id="bdGem1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F7FC" stop-opacity=".50"/><stop offset="1" stop-color="#9FC4DE" stop-opacity=".08"/></linearGradient>
+            <linearGradient id="bdGem2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F2" stop-opacity=".30"/><stop offset="1" stop-color="#6F92AE" stop-opacity=".05"/></linearGradient>
+            <linearGradient id="bdGem3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9FC4DE" stop-opacity=".18"/><stop offset="1" stop-color="#F2F7FC" stop-opacity=".32"/></linearGradient>
+          </defs>
+          <g stroke="rgba(207,227,242,.30)" stroke-width="1" stroke-linejoin="round">
+            <polygon points="210,26 350,150 210,392 70,150" fill="url(#bdGem1)"/>
+            <polygon points="210,26 350,150 268,150 210,104" fill="url(#bdGem2)"/>
+            <polygon points="350,150 210,392 210,212 268,150" fill="url(#bdGem3)"/>
+            <polygon points="210,392 70,150 152,150 210,212" fill="url(#bdGem2)"/>
+            <polygon points="70,150 210,26 210,104 152,150" fill="url(#bdGem3)"/>
+            <polygon points="210,104 268,150 210,196 152,150" fill="url(#bdGem1)"/>
+            <polygon points="210,104 268,150 210,160" fill="url(#bdGem3)"/>
+            <polygon points="268,150 210,196 210,160" fill="url(#bdGem2)"/>
+            <polygon points="210,196 152,150 210,160" fill="url(#bdGem1)"/>
+            <polygon points="152,150 210,104 210,160" fill="url(#bdGem2)"/>
+          </g>
+        </svg>
+      </div>
+      
+      <div class="card">
+        <div class="chead"><b>أداء الحساب</b><div class="live"><i></i>توضيحي</div></div>
+        <div class="bd-pc-main">
+          <div>
+            <div class="bd-pc-lbl">صافي الربح التراكمي</div>
+            <div class="big">$24,860<small>.40</small></div>
+            <div class="delta">▲ 24.3% صافي ربح منذ البداية</div>
+          </div>
+          <div class="bd-ring">
+            <svg viewBox="0 0 96 96">
+              <circle class="trk" cx="48" cy="48" r="40"/>
+              <circle class="bar" cx="48" cy="48" r="40" stroke-dasharray="251.3" stroke-dashoffset="55.3"/>
+            </svg>
+            <div class="bd-ring-mid"><b>78%</b><span>نجاح</span></div>
+          </div>
+        </div>
+        <svg class="bd-spark" viewBox="0 0 420 132" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 108 C40 106 60 92 100 88 C140 84 160 96 200 80 C240 64 260 48 300 44 C340 40 380 26 420 18 L420 132 L0 132 Z" fill="url(#bdAreaGrad)"/>
+          <path d="M0 108 C40 106 60 92 100 88 C140 84 160 96 200 80 C240 64 260 48 300 44 C340 40 380 26 414 18" fill="none" stroke="url(#bdLineGrad)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="414" cy="18" r="4.5" fill="#120C09" stroke="#EBDCC8" stroke-width="2.6"/>
+        </svg>
+        <div class="mini3">
+          <div><span>صفقات</span><b>1,284</b></div>
+          <div><span>نسبة النجاح</span><b>78%</b></div>
+          <div><span>أقصى تراجع</span><b>6.4%</b></div>
+        </div>
+        <div class="bd-note">نموذج توضيحي — الأرقام دي للعرض فقط ومش نتائج حساب حقيقي. النتائج الفعلية بتتنشر في قسم «النتائج» بسكرين شوت من MT5.</div>
+      </div>
+    
     </div>
   </div>
 
-  <div class="card">
-    <div class="chead"><b>أداء الحساب</b><div class="live" style="background:rgba(213,196,174,.12);color:#d5c4ae;"><i style="background:#d5c4ae;"></i>توضيحي</div></div>
-    <div class="big">$24,860<small>.40</small></div>
-    <div class="delta">▲ 24.3% صافي ربح منذ البداية</div>
-    <svg width="100%" height="132" viewBox="0 0 420 132" preserveAspectRatio="none" style="margin-top:10px">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d5c4ae" stop-opacity=".3"/><stop offset="100%" stop-color="#d5c4ae" stop-opacity="0"/></linearGradient></defs>
-      <path d="M0 108 C40 106 60 92 100 88 C140 84 160 96 200 80 C240 64 260 48 300 44 C340 40 380 26 420 18 L420 132 L0 132 Z" fill="url(#g)"/>
-      <path d="M0 108 C40 106 60 92 100 88 C140 84 160 96 200 80 C240 64 260 48 300 44 C340 40 380 26 420 18" fill="none" stroke="#d5c4ae" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="420" cy="18" r="4" fill="#120c09" stroke="#d5c4ae" stroke-width="2.4"/>
-    </svg>
-    <div class="mini3">
-      <div><span>صفقات</span><b>1,284</b></div>
-      <div><span>نسبة النجاح</span><b>78%</b></div>
-      <div><span>أقصى تراجع</span><b>6.4%</b></div>
-    </div>
-    <div style="margin-top:12px;padding:8px 10px;border:1px dashed rgba(213,196,174,.35);border-radius:8px;font-size:11px;line-height:1.7;color:#b4a395;text-align:center;">
-      نموذج توضيحي — الأرقام دي للعرض فقط ومش نتائج حساب حقيقي. النتائج الفعلية بتتنشر في قسم «النتائج» بسكرين شوت من MT5.
-    </div>
+  <div class="strip">
+    <div><b data-bdprice="month">$490</b><span>اشتراك شهري</span></div>
+    <div><b>$50</b><span>الحد الأدنى للإيداع</span></div>
+    <div><b>24/7</b><span>تداول مستمر</span></div>
+    <div><b>MT5</b><span>المنصة المدعومة</span></div>
   </div>
-</div>
+</header>
 
-<div class="strip">
-  <div><b data-bdprice="month">$490</b><span>اشتراك شهري</span></div>
-  <div><b>$50</b><span>الحد الأدنى للإيداع</span></div>
-  <div><b>24/7</b><span>تداول مستمر</span></div>
-  <div><b>MT5</b><span>المنصة المدعومة</span></div>
-</div>
+<script>
+/* =====================================================================
+   BLACK DIAMOND — HERO CINEMATIC FX (v4)
+   خلفية متحركة بالكامل على canvas + ظهور الكلام بالتتابع
+   بدون أي مكتبات. كل حاجة محصورة في #bdHero.
+   ===================================================================== */
+(function(){
+  "use strict";
+  var hero = document.getElementById('bdHero');
+  if(!hero) return;
 
-<section id="how">
-  <div class="sh">
-    <div class="k">قبل الاشتراك</div>
-    <h2>الشروط والأحكام</h2>
-    <p>اقرأها كويس ووافق عليها قبل ما تشترك</p>
-  </div>
-  <div class="terms">
-    <div class="term"><div class="n">01</div><b>عدم التدخل في الحساب</b><p>ممنوع التدخل أثناء عمل البوت، أي تدخل قد يعطّل الاستراتيجية ويسبب خسائر.</p></div>
-    <div class="term"><div class="n">02</div><b>إبلاغنا قبل أي سحب</b><p>ممنوع سحب أي مبلغ دون إبلاغنا مسبقاً على واتساب، لأننا نعدّل حجم اللوت في الوقت المناسب.</p></div>
-    <div class="term"><div class="n">03</div><b>لا صفقات يدوية</b><p>ممنوع فتح صفقات يدوية خلال فترة الاشتراك، البوت بيدير الحساب بالكامل.</p></div>
-    <div class="term"><div class="n">04</div><b>إبلاغنا عند أي تغيير</b><p>لو اتغيّر أي بيان يخص الحساب، كلّمنا فوراً على واتساب علشان نحدّثه من عندنا.</p></div>
-    <div class="term"><div class="n">05</div><b>الحد الأدنى لرأس المال</b><p>لازم تحافظ على الحد الأدنى المتفق عليه طول فترة الاشتراك، ولو قلّ يحق لنا إيقاف البوت لحد ما يتعبّى.</p></div>
-    <div class="term"><div class="n">06</div><b>الالتزام بمدة الاشتراك</b><p>الاشتراك بيتجدّد شهرياً، ولو عايز تلغي بلّغنا قبل ٣ أيام على الأقل من تاريخ التجديد.</p></div>
-    <div class="term"><div class="n">07</div><b>مخاطر التداول</b><p>الفوركس فيه مخاطر، والأرباح السابقة مش ضمان لنتائج مستقبلية، ومش بنتحمّل خسائر ظروف السوق.</p></div>
-    <div class="term"><div class="n">08</div><b>سرية بيانات الحساب</b><p>بيانات حسابك محفوظة عندنا بسرية تامة، ومش بتتشارك مع أي طرف ثالث تحت أي ظرف.</p></div>
-    <div class="term"><div class="n">09</div><b>نسبة الأرباح</b><p>بنحصّل نسبة الأرباح المتفق عليها شهرياً بس، مفيش رسوم خفية ولا عمولات إضافية على الصفقات.</p></div>
+  var copy = hero.querySelector('.bd-hero-copy');
+  var h1   = copy ? copy.querySelector('h1') : null;
+  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  var timers = [], undos = [];
+  function on(el, type, fn, opt){
+    if(!el || !el.addEventListener) return;
+    el.addEventListener(type, fn, opt || false);
+    undos.push(function(){ el.removeEventListener(type, fn, opt || false); });
+  }
+  function later(fn, ms){ var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function reduced(){ return !!(reduceMQ && reduceMQ.matches); }
+
+  /* ---------------- 1) الكلام بيظهر كلمة كلمة ---------------- */
+  var words = [];
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  if(h1){
+    var txt = (h1.textContent || '').replace(/\s+/g,' ').trim();
+    if(txt){
+      var parts = txt.split(' '), html = '';
+      for(var i=0;i<parts.length;i++){
+        html += '<span class="bd-wm"><span class="bd-w">' + esc(parts[i]) + '</span></span>' + (i < parts.length-1 ? ' ' : '');
+      }
+      h1.innerHTML = html;
+      words = [].slice.call(h1.querySelectorAll('.bd-w'));
+    }
+  }
+
+  function kinetic(){
+    if(!copy || reduced()) return;
+    hero.classList.add('bd-kin');
+    var seq = [];
+    function add(el, at){ if(el) seq.push([at, el]); }
+    add(copy.querySelector('.eyebrow'), 240);
+    for(var i=0;i<words.length;i++) add(words[i], 520 + i*210);
+    var base = 520 + Math.max(words.length,1)*210 + 60;
+    add(copy.querySelector('.sub'),   base);
+    add(copy.querySelector('.lead'),  base + 180);
+    add(copy.querySelector('.ctas'),  base + 360);
+    add(copy.querySelector('.trust'), base + 540);
+    seq.sort(function(a,b){ return a[0] - b[0]; });
+    for(var k=0;k<seq.length;k++){
+      (function(item){ later(function(){ item[1].classList.add('bd-in'); }, item[0]); })(seq[k]);
+    }
+  }
+
+  /* ---------------- 2) الخلفية الحية ---------------- */
+  var cv  = document.getElementById('bdHeroFx');
+  var ctx = (cv && cv.getContext) ? cv.getContext('2d') : null;
+
+  var W = 0, H = 0, mobile = false, gap = 16.7;
+  var parts = [], gems = [], sprite = null;
+  var raf = 0, running = false, inView = true, startT = 0, lastT = 0;
+  var io = null, ro = null, rzT = 0;
+
+  function makeSprite(){
+    var s = 64, c = document.createElement('canvas');
+    c.width = c.height = s;
+    var g = c.getContext('2d');
+    if(!g) return;
+    var rg = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+    rg.addColorStop(0,   'rgba(255,255,255,1)');
+    rg.addColorStop(0.32,'rgba(224,238,250,.55)');
+    rg.addColorStop(1,   'rgba(159,196,222,0)');
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(s/2, s/2, s/2, 0, 6.2832); g.fill();
+    sprite = c;
+  }
+
+  function seed(){
+    parts = [];
+    var n = (W < 700) ? 50 : 96;
+    var L = [
+      { r0:0.6, r1:1.4, a:0.36, v:0.006 },
+      { r0:1.2, r1:2.6, a:0.40, v:0.013 },
+      { r0:2.6, r1:5.4, a:0.24, v:0.026 }
+    ];
+    for(var i=0;i<n;i++){
+      var l = L[i % 3], ang = Math.random()*6.2832, sp = l.v*(0.5 + Math.random());
+      parts.push({
+        x: Math.random(), y: Math.random(),
+        vx: Math.cos(ang)*sp,
+        vy: Math.sin(ang)*sp - l.v*0.35,
+        r: l.r0 + Math.random()*(l.r1 - l.r0),
+        a: l.a*(0.45 + Math.random()*0.75),
+        tw: 0.4 + Math.random()*1.6,
+        ph: Math.random()*6.2832
+      });
+    }
+    gems = [];
+    var gn = mobile ? 4 : 6;
+    for(var k=0;k<gn;k++){
+      gems.push({
+        x: 0.08 + Math.random()*0.84,
+        y: 0.10 + Math.random()*0.80,
+        s: (mobile ? 18 : 26) + Math.random()*(mobile ? 28 : 56),
+        rot: Math.random()*6.2832,
+        rs: (Math.random() - 0.5)*0.12,
+        ss: 0.12 + Math.random()*0.18,
+        ph: Math.random()*6.2832,
+        a: 0.16 + Math.random()*0.17
+      });
+    }
+  }
+
+  function drawGem(g, t){
+    var spin = Math.cos(t*g.ss + g.ph);
+    var sx = 0.22 + 0.78*Math.abs(spin);
+    var s  = g.s;
+    var cx = (g.x + Math.sin(t*0.11 + g.ph)*0.012) * W;
+    var cy = (g.y + Math.cos(t*0.09 + g.ph)*0.016) * H;
+    var top = -s, bot = s*1.15, w = s*0.72, gird = -s*0.18;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(g.rot + t*g.rs);
+    ctx.scale(sx, 1);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, top); ctx.lineTo(w, gird); ctx.lineTo(0, bot); ctx.lineTo(-w, gird);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(207,227,242,' + (g.a*0.20).toFixed(3) + ')';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(207,227,242,' + g.a.toFixed(3) + ')';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-w, gird); ctx.lineTo(w, gird);
+    ctx.moveTo(0, top); ctx.lineTo(-w*0.42, gird);
+    ctx.moveTo(0, top); ctx.lineTo(w*0.42, gird);
+    ctx.moveTo(-w*0.42, gird); ctx.lineTo(0, bot);
+    ctx.moveTo(w*0.42, gird); ctx.lineTo(0, bot);
+    ctx.strokeStyle = 'rgba(207,227,242,' + (g.a*0.55).toFixed(3) + ')';
+    ctx.stroke();
+    var gl = Math.pow(Math.max(0, Math.sin(t*0.7 + g.ph*2.3)), 6);
+    if(gl > 0.02){
+      ctx.beginPath();
+      ctx.moveTo(0, top); ctx.lineTo(w, gird);
+      ctx.strokeStyle = 'rgba(242,247,252,' + (gl*0.85).toFixed(3) + ')';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBeam(t){
+    var period = 9, ph = (t % period) / period;
+    var fade = Math.sin(ph*Math.PI);
+    if(fade <= 0.02) return;
+    var L = Math.max(W, H)*1.25;
+    ctx.save();
+    ctx.translate((-0.35 + ph*1.7)*W, H*0.5);
+    ctx.rotate(-0.38);
+    /* بنرسم شريط الشعاع بس (مش الكانفس كله) — نفس الشكل بتكلفة أقل */
+    var g = ctx.createLinearGradient(-L*0.5, 0, L*0.5, 0);
+    g.addColorStop(0.40,'rgba(207,227,242,0)');
+    g.addColorStop(0.46,'rgba(207,227,242,' + (0.075*fade).toFixed(3) + ')');
+    g.addColorStop(0.50,'rgba(242,247,252,' + (0.15*fade).toFixed(3) + ')');
+    g.addColorStop(0.54,'rgba(207,227,242,' + (0.075*fade).toFixed(3) + ')');
+    g.addColorStop(0.60,'rgba(207,227,242,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(-L*0.22, -H*1.1, L*0.44, H*2.2);
+    ctx.restore();
+  }
+
+  function draw(t, dt){
+    if(!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    var i;
+    for(i=0;i<gems.length;i++) drawGem(gems[i], t);
+    ctx.globalCompositeOperation = 'lighter';
+    if(sprite){
+      for(i=0;i<parts.length;i++){
+        var p = parts[i];
+        p.x += p.vx*dt; p.y += p.vy*dt;
+        if(p.x < -0.06) p.x += 1.12; else if(p.x > 1.06) p.x -= 1.12;
+        if(p.y < -0.06) p.y += 1.12; else if(p.y > 1.06) p.y -= 1.12;
+        var alpha = p.a*(0.55 + 0.45*Math.sin(t*p.tw + p.ph));
+        if(alpha <= 0.005) continue;
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprite, p.x*W - p.r, p.y*H - p.r, p.r*2, p.r*2);
+      }
+      ctx.globalAlpha = 1;
+    }
+    drawBeam(t);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function drawStatic(){ if(ctx) draw(3.2, 0); }
+
+  function loop(now){
+    raf = 0;
+    if(!running) return;
+    if(lastT && (now - lastT) < gap - 1.5){ raf = requestAnimationFrame(loop); return; }
+    var dt = lastT ? Math.min(0.06, (now - lastT)/1000) : 0.016;
+    lastT = now;
+    draw((now - startT)/1000, dt);
+    raf = requestAnimationFrame(loop);
+  }
+  function start(){
+    if(running || !ctx) return;
+    running = true; lastT = 0;
+    if(!startT) startT = performance.now();
+    raf = requestAnimationFrame(loop);
+  }
+  function stop(){
+    running = false;
+    if(raf){ cancelAnimationFrame(raf); raf = 0; }
+  }
+  function sync(){
+    var want = inView && !document.hidden && !reduced();
+    if(want){ start(); }
+    else { stop(); if(reduced()) drawStatic(); }
+  }
+
+  function size(){
+    var r = hero.getBoundingClientRect();
+    var w = Math.round(r.width), h = Math.round(r.height);
+    if(w < 4 || h < 4) return;
+    mobile = w <= 900;
+    gap = mobile ? 1000/30 : 1000/60;
+    var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+    W = w; H = h;
+    cv.width  = Math.round(w*dpr);
+    cv.height = Math.round(h*dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function onResize(){
+    if(rzT) clearTimeout(rzT);
+    rzT = later(function(){
+      rzT = 0;
+      size(); seed();
+      if(reduced()) drawStatic();
+    }, 140);
+  }
+
+  function cleanup(){
+    stop();
+    for(var i=0;i<timers.length;i++) clearTimeout(timers[i]);
+    timers.length = 0;
+    for(var j=0;j<undos.length;j++){ try{ undos[j](); }catch(e){} }
+    undos.length = 0;
+    if(io) io.disconnect();
+    if(ro) ro.disconnect();
+  }
+
+  /* ---------------- 3) التشغيل ---------------- */
+  kinetic();
+
+  if(ctx){
+    makeSprite();
+    size();
+    seed();
+    if(reduced()) drawStatic();
+    if(window.IntersectionObserver){
+      io = new IntersectionObserver(function(es){
+        inView = !!(es[0] && es[0].isIntersecting);
+        sync();
+      }, {threshold:0});
+      io.observe(hero);
+    }
+    on(document, 'visibilitychange', sync);
+    on(window, 'resize', onResize, {passive:true});
+    on(window, 'orientationchange', onResize, {passive:true});
+    if(reduceMQ && reduceMQ.addEventListener) on(reduceMQ, 'change', sync);
+    if(window.ResizeObserver){ ro = new ResizeObserver(onResize); ro.observe(hero); }
+    sync();
+  }
+  window.addEventListener('pagehide', cleanup, {once:true});
+})();
+</script>
+
+<section id="bdSteps">
+  <div class="bd-sec-in">
+    <div class="sh">
+      <div class="k">إزاي بيشتغل</div>
+      <h2>من الاشتراك للتشغيل في ٣ خطوات</h2>
+      <p>خطوات بسيطة، وبعدها البوت بيدير الحساب لوحده</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="snum">01</div>
+        <h3>اختار الباقة وابعت بيانات حسابك</h3>
+        <p>تختار يومي أو أسبوعي أو شهري، وتبعت رقم حساب MT5 واسم السيرفر وباسورد المستثمر، وتدفع بالعملة الرقمية.</p>
+      </div>
+      <div class="step">
+        <div class="snum">02</div>
+        <h3>نجهّز البوت على حسابك</h3>
+        <p>بنظبط إعدادات البوت وإدارة المخاطر على حسابك، وبيبدأ يتداول على مدار الساعة من غير أي تدخل منك.</p>
+      </div>
+      <div class="step">
+        <div class="snum">03</div>
+        <h3>تابع النتيجة من بوابة العميل</h3>
+        <p>تدخل بوابة العميل تشوف الأداء والأرباح، والدعم على واتساب معاك طول مدة الاشتراك.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="features">
-  <div class="sh">
-    <div class="k">المميزات</div>
-    <h2>لماذا Black Diamond؟</h2>
-    <p>نظام متكامل يجمع بين التحليل الفني والذكاء الآلي لتحقيق أفضل النتائج</p>
-  </div>
-  <div class="grid3">
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></div><b>تداول آلي بالكامل</b><p>يعمل بدون تدخل بشري على مدار الساعة</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg></div><b>تحليل فني متقدم</b><p>مؤشرات متعددة لتحديد أفضل نقاط الدخول</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><b>إدارة مخاطر ذكية</b><p>Stop Loss و Take Profit تلقائي لحماية رأس المال</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><b>تنفيذ سريع</b><p>الصفقات تُنفَّذ في ميلي ثانية بدون تأخير</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>تحليل زمني</b><p>يحدد أفضل أوقات التداول تلقائياً</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg></div><b>Price Action</b><p>يقرأ حركة السعر الحقيقية بدون مؤشرات معقدة</p></div>
+  <div class="bd-sec-in">
+    <div class="sh">
+      <div class="k">المميزات</div>
+      <h2>لماذا Black Diamond؟</h2>
+      <p>نظام متكامل يجمع بين التحليل الفني والذكاء الآلي لتحقيق أفضل النتائج</p>
+    </div>
+    <div class="grid3">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></div><b>تداول آلي بالكامل</b><p>يعمل بدون تدخل بشري على مدار الساعة</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg></div><b>تحليل فني متقدم</b><p>مؤشرات متعددة لتحديد أفضل نقاط الدخول</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><b>إدارة مخاطر ذكية</b><p>Stop Loss و Take Profit تلقائي لحماية رأس المال</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><b>تنفيذ سريع</b><p>الصفقات تُنفَّذ في ميلي ثانية بدون تأخير</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>تحليل زمني</b><p>يحدد أفضل أوقات التداول تلقائياً</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg></div><b>Price Action</b><p>يقرأ حركة السعر الحقيقية بدون مؤشرات معقدة</p></div>
+    </div>
   </div>
 </section>
 
@@ -1030,229 +1494,262 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
   <div id="bdResultsGrid" class="bdres-grid"></div>
 </section>
 
-<section id="pricing" style="padding-top:0">
-  <style>
-  #landingPage .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-  #landingPage .plan2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;position:relative}
-  #landingPage .plan2.best{background:linear-gradient(165deg,rgba(213,196,174,.09),rgba(42,27,18,.92));border-color:rgba(213,196,174,.34);box-shadow:0 24px 60px rgba(0,0,0,.4)}
-  #landingPage .plan2 .badge{position:absolute;top:-11px;right:24px;font-size:10px;font-weight:800;letter-spacing:.6px;color:#150e0a;background:linear-gradient(150deg,#ebdcc8,#c0a184);padding:4px 12px;border-radius:20px}
-  #landingPage .plan2 .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--gold);background:var(--dim);padding:5px 12px;border-radius:20px}
-  #landingPage .plan2 .amt{font-size:44px;font-weight:800;margin-top:16px;letter-spacing:-1.6px;color:#f5eee2;line-height:1}
-  #landingPage .plan2 .amt small{font-size:13px;color:var(--mut2);font-weight:600;letter-spacing:0}
-  #landingPage .plan2 .save{font-size:11.5px;color:var(--green);font-weight:700;margin-top:9px}
-  #landingPage .plan2 .save.mut{color:var(--mut2);font-weight:600}
-  #landingPage .plan2 .plist{margin-top:20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:18px}
-  #landingPage .plan2 .plist span{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--mut);line-height:1.6}
-  #landingPage .plan2 .plist svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 13px;margin-top:4px}
-  #landingPage .plan2 .go{margin-top:22px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;cursor:pointer}
-  #landingPage .plan2.best .go{background:linear-gradient(150deg,#ebdcc8,#c0a184);color:#150e0a;box-shadow:0 10px 26px rgba(213,196,174,.24)}
-  #landingPage .plan2:not(.best) .go{border:1px solid var(--line2);color:var(--txt);background:rgba(255,255,255,.03)}
-  @media (max-width:640px){#landingPage .plans{grid-template-columns:1fr}}
-  </style>
-  <div class="sh">
-    <div class="k">الأسعار</div>
-    <h2>اختار المدة اللي تناسبك</h2>
-    <p>مفيش عقود طويلة، بتدفع على قد ما تستخدم</p>
+<section id="bdViewAcc" style="display:none;">
+  <div class="bd-sec-in">
+    <div class="sh">
+      <div class="k">حسابات للمشاهدة</div>
+      <h2>شوف النتايج بنفسك من الحساب</h2>
+      <p>حسابات مشاهدة حقيقية — تدخل بنفسك على MT5 وتشوف الصفقات والأرباح لحظة بلحظة</p>
+    </div>
+    <div id="bdViewAccGrid" class="bdva-grid"></div>
   </div>
-  <div class="plans">
-    <div class="plan2">
-      <div class="tag">يومي</div>
-      <div class="amt"><span data-bdprice="day">$29</span><small> / <span data-bdperiod="day">يوم</span></small></div>
-      <div class="save mut">للتجربة قبل ما تلتزم</div>
-      <div class="plist">
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>تشغيل البوت على حسابك ٢٤ ساعة</span>
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>إعداد وتهيئة سريعة</span>
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>دعم على واتساب</span>
-      </div>
-      <div class="go" onclick="openSubscribeModal('day')">اشترك ليوم</div>
-    </div>
+</section>
 
-    <div class="plan2">
-      <div class="tag">أسبوعي</div>
-      <div class="amt"><span data-bdprice="week">$149</span><small> / <span data-bdperiod="week">أسبوع</span></small></div>
-      <div class="save" data-bdsave="week">وفّر ٢٧٪ عن اليومي</div>
-      <div class="plist">
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>٧ أيام تشغيل كاملة</span>
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>إعداد مجاني للأعضاء الجدد</span>
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>متابعة أداء يومية</span>
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>دعم على واتساب</span>
+<div id="bdViewAccModal" aria-hidden="true" onclick="if(event.target===this)bdVaClose()">
+  <div class="bdva-panel" role="dialog" aria-modal="true" aria-labelledby="bdVaTitle">
+    <button type="button" class="bdva-x" onclick="bdVaClose()" aria-label="إغلاق">✕</button>
+    <div class="bdva-panel-h">
+      <span style="width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:rgba(207,227,242,.08);border:1px solid rgba(207,227,242,.2);color:#9FC4DE;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="9.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+      <div>
+        <b id="bdVaTitle">بيانات الدخول</b>
+        <i>مشاهدة فقط — من غير أي صلاحية تداول</i>
       </div>
-      <div class="go" onclick="openSubscribeModal('week')">اشترك لأسبوع</div>
     </div>
+    <div id="bdVaBody"></div>
+    <div class="bdva-panel-f">افتح منصة MT5، اختار «تسجيل الدخول لحساب موجود»، وحط رقم الحساب والسيرفر والباسورد اللي فوق.</div>
+  </div>
+</div>
 
-    <div class="plan2 best">
-      <div class="badge">الأكثر طلباً</div>
-      <div class="tag">شهري</div>
-      <div class="amt"><span data-bdprice="month">$490</span><small> / <span data-bdperiod="month">شهر</span></small></div>
-      <div class="save" data-bdsave="month">وفّر ٤٤٪ عن اليومي</div>
-      <div class="plist">
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>٣٠ يوم تشغيل كاملة</span>
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>إعداد مجاني + تحديثات مجانية</span>
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>دعم فني مباشر ٢٤/٧</span>
-        <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>أولوية في المتابعة والتقارير</span>
+
+<section id="pricing">
+  <div class="bd-sec-in">
+    <div class="sh">
+      <div class="k">الأسعار</div>
+      <h2>اختار المدة اللي تناسبك</h2>
+      <p>مفيش عقود طويلة، بتدفع على قد ما تستخدم</p>
+    </div>
+    <div class="plans">
+      <div class="plan2">
+        <div class="tag">يومي</div>
+        <div class="amt"><span data-bdprice="day">$29</span><small> / <span data-bdperiod="day">يوم</span></small></div>
+        <div class="save mut">للتجربة قبل ما تلتزم</div>
+        <div class="plist">
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>تشغيل البوت على حسابك ٢٤ ساعة</span>
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>إعداد وتهيئة سريعة</span>
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>دعم على واتساب</span>
+        </div>
+        <div class="go" onclick="openSubscribeModal('day')">اشترك ليوم</div>
       </div>
-      <div class="go" onclick="openSubscribeModal('month')">اشترك لشهر</div>
+
+      <div class="plan2">
+        <div class="tag">أسبوعي</div>
+        <div class="amt"><span data-bdprice="week">$149</span><small> / <span data-bdperiod="week">أسبوع</span></small></div>
+        <div class="save" data-bdsave="week">وفّر ٢٧٪ عن اليومي</div>
+        <div class="plist">
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>٧ أيام تشغيل كاملة</span>
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>إعداد مجاني للأعضاء الجدد</span>
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>متابعة أداء يومية</span>
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>دعم على واتساب</span>
+        </div>
+        <div class="go" onclick="openSubscribeModal('week')">اشترك لأسبوع</div>
+      </div>
+
+      <div class="plan2 best">
+        <div class="badge">الأكثر طلباً</div>
+        <div class="tag">شهري</div>
+        <div class="amt"><span data-bdprice="month">$490</span><small> / <span data-bdperiod="month">شهر</span></small></div>
+        <div class="save" data-bdsave="month">وفّر ٤٤٪ عن اليومي</div>
+        <div class="plist">
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>٣٠ يوم تشغيل كاملة</span>
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>إعداد مجاني + تحديثات مجانية</span>
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>دعم فني مباشر ٢٤/٧</span>
+          <span><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>أولوية في المتابعة والتقارير</span>
+        </div>
+        <div class="go" onclick="openSubscribeModal('month')">اشترك لشهر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="bd-sec-in">
+    <div class="sh">
+      <div class="k">قبل الاشتراك</div>
+      <h2>الشروط والأحكام</h2>
+      <p>اقرأها كويس ووافق عليها قبل ما تشترك</p>
+    </div>
+    <div class="terms">
+      <div class="term"><div class="n">01</div><b>عدم التدخل في الحساب</b><p>ممنوع التدخل أثناء عمل البوت، أي تدخل قد يعطّل الاستراتيجية ويسبب خسائر.</p></div>
+      <div class="term"><div class="n">02</div><b>إبلاغنا قبل أي سحب</b><p>ممنوع سحب أي مبلغ دون إبلاغنا مسبقاً على واتساب، لأننا نعدّل حجم اللوت في الوقت المناسب.</p></div>
+      <div class="term"><div class="n">03</div><b>لا صفقات يدوية</b><p>ممنوع فتح صفقات يدوية خلال فترة الاشتراك، البوت بيدير الحساب بالكامل.</p></div>
+      <div class="term"><div class="n">04</div><b>إبلاغنا عند أي تغيير</b><p>لو اتغيّر أي بيان يخص الحساب، كلّمنا فوراً على واتساب علشان نحدّثه من عندنا.</p></div>
+      <div class="term"><div class="n">05</div><b>الحد الأدنى لرأس المال</b><p>لازم تحافظ على الحد الأدنى المتفق عليه طول فترة الاشتراك، ولو قلّ يحق لنا إيقاف البوت لحد ما يتعبّى.</p></div>
+      <div class="term"><div class="n">06</div><b>الالتزام بمدة الاشتراك</b><p>فيه ٣ باقات: يومي وأسبوعي وشهري، والاشتراك مش بيتجدّد تلقائياً. التجديد اختياري، وبنبعتلك رسالة قبل ما الباقة تخلص.</p></div>
+      <div class="term"><div class="n">07</div><b>الاسترجاع</b><p>يحق لك استرجاع كامل خلال ٢٤ ساعة من الدفع، بشرط عدم تفعيل البوت على حسابك. بعد تفعيل البوت على الحساب لا يوجد استرجاع، لأن الخدمة رقمية وبتتسلم كاملة عند التفعيل.</p></div>
+      <div class="term"><div class="n">08</div><b>مخاطر التداول</b><p>الفوركس فيه مخاطر، والأرباح السابقة مش ضمان لنتائج مستقبلية، ومش بنتحمّل خسائر ظروف السوق.</p></div>
+      <div class="term"><div class="n">09</div><b>سرية بيانات الحساب</b><p>بيانات حسابك محفوظة عندنا بسرية تامة، ومش بتتشارك مع أي طرف ثالث تحت أي ظرف.</p></div>
+      <div class="term"><div class="n">10</div><b>نسبة الأرباح</b><p>لا توجد أي نسبة على أرباحك. المبلغ المدفوع للباقة هو كل اللي بتدفعه، ومفيش أي نسبة أو عمولة على الأرباح المحققة.</p></div>
     </div>
   </div>
 </section>
 
 <section id="faq">
-  <div class="sh">
-    <div class="k">الأسئلة الشائعة</div>
-    <h2>أسئلة وأجوبة</h2>
-    <p>أكتر حاجة بيسألوا عنها قبل الاشتراك</p>
-  </div>
-  <div class="faq">
-    <details open><summary>هل أحتاج خبرة في التداول؟<span class="pm">−</span></summary><p>لا. البوت بيشتغل تلقائياً بالكامل. كل اللي تحتاجه حساب على أي بروكر يدعم MT5 ورأس مال للبدء.</p></details>
-    <details><summary>إيه الحد الأدنى لرأس المال؟<span class="pm">+</span></summary><p>الحد الأدنى للإيداع $50 بس، وتقدر تبدأ برأس مال صغير وتزوّده تدريجياً.</p></details>
-    <details><summary>البوت بيشتغل على أي عملات؟<span class="pm">+</span></summary><p>بيشتغل على أزواج العملات الرئيسية زي EUR/USD و GBP/USD وغيرها، والأزواج المناسبة بتتحدد وقت الإعداد.</p></details>
-    <details><summary>هل فيه ضمان للأرباح؟<span class="pm">+</span></summary><p>التداول في الفوركس فيه مخاطر، ومفيش نظام بيضمن أرباح 100%. إحنا بنسعى لأفضل نتيجة مع إدارة مخاطر منظمة.</p></details>
-    <details><summary>أتواصل معاكم إزاي للاشتراك؟<span class="pm">+</span></summary><p>كلّمنا على واتساب من زرار الاشتراك، وهنوجّهك لإتمام الدفع واستلام ملف الـ EA.</p></details>
+  <div class="bd-sec-in">
+    <div class="sh">
+      <div class="k">الأسئلة الشائعة</div>
+      <h2>أسئلة وأجوبة</h2>
+      <p>أكتر حاجة بيسألوا عنها قبل الاشتراك</p>
+    </div>
+    <div class="faq">
+      <details open><summary>هل أحتاج خبرة في التداول؟<span class="pm">+</span></summary><p>لا. البوت بيشتغل تلقائياً بالكامل. كل اللي تحتاجه حساب على أي بروكر يدعم MT5 ورأس مال للبدء.</p></details>
+      <details><summary>إيه الحد الأدنى لرأس المال؟<span class="pm">+</span></summary><p>الحد الأدنى للإيداع $50 بس، وتقدر تبدأ برأس مال صغير وتزوّده تدريجياً.</p></details>
+      <details><summary>البوت بيشتغل على أي عملات؟<span class="pm">+</span></summary><p>بيشتغل على أزواج العملات الرئيسية زي EUR/USD و GBP/USD وغيرها، والأزواج المناسبة بتتحدد وقت الإعداد.</p></details>
+      <details><summary>هل فيه ضمان للأرباح؟<span class="pm">+</span></summary><p>التداول في الفوركس فيه مخاطر، ومفيش نظام بيضمن أرباح 100%. إحنا بنسعى لأفضل نتيجة مع إدارة مخاطر منظمة.</p></details>
+      <details><summary>أتواصل معاكم إزاي للاشتراك؟<span class="pm">+</span></summary><p>كلّمنا على واتساب من زرار الاشتراك، وهنوجّهك لإتمام الدفع واستلام ملف الـ EA.</p></details>
+    </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section>
   <div class="contact">
     <h2>سيب Black Diamond يتداول بدلاً عنك</h2>
     <p>انضم إلينا النهاردة وخد إعداد مجاني للبوت</p>
     <div class="phone"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>+20 109 093 4546</div>
-    <div style="margin-top:26px"><a class="cta1" href="https://wa.me/201090934546" target="_blank" style="height:54px;padding:0 34px;font-size:14.5px">تواصل معنا على واتساب</a></div>
+    <div><a class="cta1" href="https://wa.me/201090934546" target="_blank" rel="noopener noreferrer">تواصل معنا على واتساب</a></div>
   </div>
 </section>
 
 <footer>
-  <div class="fl">BLACK DIAMOND ✦ FOREX TRADING</div>
-  <div class="cp">جميع الحقوق محفوظة © 2026</div>
-  <div class="rw">تحذير: تداول الفوركس ينطوي على مخاطر عالية وقد يؤدي إلى خسارة رأس المال. التداول الآلي لا يضمن الأرباح. تأكد من فهم المخاطر قبل الاستثمار.</div>
+  <div class="bd-foot-in">
+    <div class="bd-foot-brand">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M12 2.6 20.4 9 12 21.4 3.6 9z"/><path d="M3.6 9h16.8M12 2.6 8.4 9l3.6 12.4M12 2.6 15.6 9 12 21.4"/></svg><img src="logo.jpg" alt="" onerror="this.remove()"></span>
+      <b>BLACK DIAMOND ✦ FOREX TRADING</b>
+    </div>
+    <div class="bd-foot-links">
+      <a href="#bdViewAcc" id="bdFootViewAcc" style="display:none">حسابات المشاهدة</a>
+      <a href="#features">المميزات</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#how">الشروط والأحكام</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </div>
+    <div class="cp">جميع الحقوق محفوظة © 2026</div>
+    <div class="rw">تحذير: تداول الفوركس ينطوي على مخاطر عالية وقد يؤدي إلى خسارة رأس المال. التداول الآلي لا يضمن الأرباح. تأكد من فهم المخاطر قبل الاستثمار.</div>
+  </div>
 </footer>
 
+</div>
 
 <!-- ===== SUBSCRIPTION MODAL ===== -->
-<div id="subscribeModalOverlay" onclick="if(event.target===this)closeSubscribeModal()"
-     style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;overflow-y:auto;padding:20px 0;">
-  <div style="background:#241811;border:1px solid rgba(213,196,174,.25);border-radius:24px;padding:40px;width:500px;max-width:92vw;position:relative;box-shadow:0 0 80px rgba(213,196,174,.08);margin:auto;">
-    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#d5c4ae,#F0D080,transparent);border-radius:24px 24px 0 0;"></div>
-    <button onclick="closeSubscribeModal()" style="position:absolute;top:16px;left:16px;background:none;border:none;color:#b4a395;font-size:20px;cursor:pointer;">✕</button>
-    
-    <div style="text-align:center;margin-bottom:24px;">
-      <div style="margin-bottom:8px;"><img src="logo.jpg" style="width:48px;height:48px;border-radius:10px;object-fit:cover;" alt="BD"></div>
-      <div style="font-family:Cinzel,serif;font-size:18px;font-weight:700;color:#d5c4ae;margin-bottom:2px;">BLACK DIAMOND</div>
-      <p class="ar" style="color:#b4a395;font-size:12px;">نظام تداول آلي احترافي</p>
-      <p class="en" style="color:#b4a395;font-size:12px;">Professional Automated Trading</p>
+<div id="subscribeModalOverlay" onclick="if(event.target===this)closeSubscribeModal()" style="display:none;">
+  <div class="bd-sub-panel">
+    <button class="bd-sub-x" onclick="closeSubscribeModal()" aria-label="إغلاق">✕</button>
+
+    <div class="bd-sub-head">
+      <div class="bd-sub-logo"><svg viewBox="0 0 24 24"><path d="M12 2.6 20.4 9 12 21.4 3.6 9z"/><path d="M3.6 9h16.8M12 2.6 8.4 9l3.6 12.4M12 2.6 15.6 9 12 21.4"/></svg><img src="logo.jpg" alt="BD" onerror="this.remove()"></div>
+      <div class="bd-sub-name">BLACK DIAMOND</div>
+      <p class="ar bd-sub-sub">نظام تداول آلي احترافي</p>
+      <p class="en bd-sub-sub">Professional Automated Trading</p>
     </div>
 
     <!-- Step indicator — 3 steps -->
-    <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:28px;">
-      <div id="subStep1Dot" style="width:30px;height:30px;border-radius:50%;background:#d5c4ae;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#120c09;transition:all .3s;">1</div>
-      <div id="subLine12" style="width:32px;height:2px;background:rgba(255,255,255,0.1);transition:background .3s;"></div>
-      <div id="subStep2Dot" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#b4a395;transition:all .3s;">2</div>
-      <div id="subLine23" style="width:32px;height:2px;background:rgba(255,255,255,0.1);transition:background .3s;"></div>
-      <div id="subStep3Dot" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#b4a395;transition:all .3s;">3</div>
-      <div style="margin-right:8px;display:flex;gap:6px;font-size:10px;color:#b4a395;"></div>
+    <div class="bd-dots">
+      <div id="subStep1Dot" class="bd-dot" style="background:#CFE3F2;color:#07090C;">1</div>
+      <div id="subLine12" class="bd-line" style="background:rgba(255,255,255,0.1);"></div>
+      <div id="subStep2Dot" class="bd-dot" style="background:rgba(255,255,255,0.1);color:#8FA3B5;">2</div>
+      <div id="subLine23" class="bd-line" style="background:rgba(255,255,255,0.1);"></div>
+      <div id="subStep3Dot" class="bd-dot" style="background:rgba(255,255,255,0.1);color:#8FA3B5;">3</div>
     </div>
-    <div style="display:flex;justify-content:space-between;font-size:10px;color:#b4a395;margin-top:-20px;margin-bottom:20px;padding:0 4px;">
-      <span class="ar" style="text-align:center;flex:1;">بيانات الحساب</span>
-      <span class="ar" style="text-align:center;flex:1;">بياناتك الشخصية</span>
-      <span class="ar" style="text-align:center;flex:1;">الدفع</span>
-      <span class="en" style="text-align:center;flex:1;">Account</span>
-      <span class="en" style="text-align:center;flex:1;">Your Info</span>
-      <span class="en" style="text-align:center;flex:1;">Payment</span>
+    <div class="bd-step-labels">
+      <span class="ar">بيانات الحساب</span>
+      <span class="ar">بياناتك الشخصية</span>
+      <span class="ar">الدفع</span>
+      <span class="en">Account</span>
+      <span class="en">Your Info</span>
+      <span class="en">Payment</span>
     </div>
 
     <!-- ===== STEP 1: MT5 Account Details ===== -->
     <div id="subStep1">
-      <div style="margin-bottom:18px;">
-        <div style="font-size:12px;color:#b4a395;margin-bottom:8px;">⏱️ اختار مدة الاشتراك</div>
-        <div id="subPlanPicker" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-          <div data-plan="day" onclick="bdSetPlan('day')" style="cursor:pointer;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 6px;text-align:center;background:#2a1b12;transition:all .15s;">
-            <div style="font-size:12px;font-weight:700;color:#f7f0e6;">يومي</div>
-            <div style="font-size:16px;font-weight:800;color:#d5c4ae;margin-top:4px;"><span data-bdprice="day">$29</span></div>
+      <div class="bd-field">
+        <div class="bd-lab">⏱️ اختار مدة الاشتراك</div>
+        <div id="subPlanPicker" class="bd-plans">
+          <div data-plan="day" class="bd-plan" onclick="bdSetPlan('day')">
+            <div class="pname">يومي</div>
+            <div class="pprice"><span data-bdprice="day">$29</span></div>
           </div>
-          <div data-plan="week" onclick="bdSetPlan('week')" style="cursor:pointer;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 6px;text-align:center;background:#2a1b12;transition:all .15s;">
-            <div style="font-size:12px;font-weight:700;color:#f7f0e6;">أسبوعي</div>
-            <div style="font-size:16px;font-weight:800;color:#d5c4ae;margin-top:4px;"><span data-bdprice="week">$149</span></div>
+          <div data-plan="week" class="bd-plan" onclick="bdSetPlan('week')">
+            <div class="pname">أسبوعي</div>
+            <div class="pprice"><span data-bdprice="week">$149</span></div>
           </div>
-          <div data-plan="month" onclick="bdSetPlan('month')" style="cursor:pointer;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 6px;text-align:center;background:#2a1b12;transition:all .15s;position:relative;">
-            <div style="position:absolute;top:-8px;right:6px;font-size:8px;font-weight:800;background:#d5c4ae;color:#1a120e;padding:2px 6px;border-radius:10px;">الأكثر طلباً</div>
-            <div style="font-size:12px;font-weight:700;color:#f7f0e6;">شهري</div>
-            <div style="font-size:16px;font-weight:800;color:#d5c4ae;margin-top:4px;"><span data-bdprice="month">$490</span></div>
+          <div data-plan="month" class="bd-plan" onclick="bdSetPlan('month')">
+            <div class="ptag">الأكثر طلباً</div>
+            <div class="pname">شهري</div>
+            <div class="pprice"><span data-bdprice="month">$490</span></div>
           </div>
         </div>
-        <div id="subPlanNote" style="font-size:11px;color:#b4a395;margin-top:8px;"></div>
+        <div id="subPlanNote" class="bd-plan-note"></div>
       </div>
-      <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="ar">🔢 رقم حساب MT5 (Account ID)</label>
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="en">🔢 MT5 Account ID</label>
-        <input type="text" id="subAccountId" placeholder="مثال: 12345678"
-               style="width:100%;padding:12px 16px;background:#2a1b12;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:14px;outline:none;transition:border-color .2s;"
-               onfocus="this.style.borderColor='#d5c4ae'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+
+      <div class="bd-field">
+        <label class="bd-lab ar" for="subAccountId">🔢 رقم حساب MT5 (Account ID)</label>
+        <label class="bd-lab en" for="subAccountId">🔢 MT5 Account ID</label>
+        <input type="text" id="subAccountId" class="bd-in" placeholder="مثال: 12345678">
       </div>
-      <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="ar">🌐 اسم السيرفر (Server Name)</label>
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="en">🌐 Server Name</label>
-        <input type="text" id="subServerName" placeholder="مثال: ICMarkets-Live01"
-               style="width:100%;padding:12px 16px;background:#2a1b12;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:14px;outline:none;transition:border-color .2s;"
-               onfocus="this.style.borderColor='#d5c4ae'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+      <div class="bd-field">
+        <label class="bd-lab ar" for="subServerName">🌐 اسم السيرفر (Server Name)</label>
+        <label class="bd-lab en" for="subServerName">🌐 Server Name</label>
+        <input type="text" id="subServerName" class="bd-in" placeholder="مثال: ICMarkets-Live01">
       </div>
-      <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="ar">🔑 الرقم السري للحساب (Investor Password)</label>
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="en">🔑 Account Password (Investor)</label>
-        <div style="position:relative;">
-          <input type="password" id="subPassword" placeholder="••••••••" autocomplete="off"
-                 style="width:100%;padding:12px 44px 12px 16px;background:#2a1b12;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:14px;outline:none;transition:border-color .2s;"
-                 onfocus="this.style.borderColor='#d5c4ae'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
-          <button onclick="toggleSubPass()" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#b4a395;cursor:pointer;font-size:16px;" id="subEyeBtn">👁</button>
+      <div class="bd-field">
+        <label class="bd-lab ar" for="subPassword">🔑 الرقم السري للحساب (Investor Password)</label>
+        <label class="bd-lab en" for="subPassword">🔑 Account Password (Investor)</label>
+        <div class="bd-pass-wrap">
+          <input type="password" id="subPassword" class="bd-in" placeholder="••••••••" autocomplete="off">
+          <button type="button" onclick="toggleSubPass()" class="bd-eye" id="subEyeBtn">👁</button>
         </div>
       </div>
-      <div style="margin-bottom:20px;">
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="ar">💵 رأس المال في الحساب (بالدولار)</label>
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="en">💵 Account Balance (USD)</label>
-        <input type="number" id="subBalance" placeholder="مثال: 50" min="50"
-               style="width:100%;padding:12px 16px;background:#2a1b12;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:14px;outline:none;transition:border-color .2s;"
-               onfocus="this.style.borderColor='#d5c4ae'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+      <div class="bd-field">
+        <label class="bd-lab ar" for="subBalance">💵 رأس المال في الحساب (بالدولار)</label>
+        <label class="bd-lab en" for="subBalance">💵 Account Balance (USD)</label>
+        <input type="number" id="subBalance" class="bd-in" placeholder="مثال: 50" min="50">
       </div>
-      <div id="subError" style="display:none;color:#f87171;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:16px;"></div>
-      <button onclick="submitSubscription()" class="btn-gold" style="width:100%;border:none;cursor:pointer;">
+
+      <div id="subError" class="bd-err"></div>
+      <button onclick="submitSubscription()" class="btn-gold bd-btn">
         <span class="ar">التالي ← بياناتك الشخصية</span>
         <span class="en">Next ← Your Details</span>
       </button>
-      <p style="text-align:center;margin-top:10px;font-size:11px;color:#b4a395;" class="ar">🔒 بياناتك مشفرة بالكامل ولا يمكن لأحد الوصول إليها</p>
-      <p style="text-align:center;margin-top:10px;font-size:11px;color:#b4a395;" class="en">🔒 Your data is fully encrypted and secure</p>
+      <p class="ar bd-safe">🔒 بياناتك مشفرة بالكامل ولا يمكن لأحد الوصول إليها</p>
+      <p class="en bd-safe">🔒 Your data is fully encrypted and secure</p>
     </div>
 
     <!-- ===== STEP 2: Personal Info ===== -->
     <div id="subStep2" style="display:none;">
-      <div style="background:rgba(213,196,174,.06);border:1px solid rgba(213,196,174,.15);border-radius:12px;padding:14px;margin-bottom:20px;">
-        <div style="font-size:12px;color:#d5c4ae;font-weight:700;margin-bottom:4px;" class="ar">✅ تم حفظ بيانات حساب MT5</div>
-        <div style="font-size:12px;color:#d5c4ae;font-weight:700;margin-bottom:4px;" class="en">✅ MT5 Account Details Saved</div>
-        <div id="subStep2Summary" style="font-size:11px;color:#b4a395;"></div>
+      <div class="bd-box">
+        <div class="bd-box-t ar">✅ تم حفظ بيانات حساب MT5</div>
+        <div class="bd-box-t en">✅ MT5 Account Details Saved</div>
+        <div id="subStep2Summary" class="bd-box-s"></div>
       </div>
-      <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="ar">👤 الاسم الكامل *</label>
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="en">👤 Full Name *</label>
-        <input type="text" id="subClientName" placeholder="اسمك الكامل"
-               style="width:100%;padding:12px 16px;background:#2a1b12;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:14px;outline:none;transition:border-color .2s;"
-               onfocus="this.style.borderColor='#d5c4ae'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+      <div class="bd-field">
+        <label class="bd-lab ar" for="subClientName">👤 الاسم الكامل *</label>
+        <label class="bd-lab en" for="subClientName">👤 Full Name *</label>
+        <input type="text" id="subClientName" class="bd-in" placeholder="اسمك الكامل">
       </div>
-      <div style="margin-bottom:14px;">
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="ar">📧 البريد الإلكتروني *</label>
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="en">📧 Email Address *</label>
-        <input type="email" id="subClientEmail" placeholder="example@gmail.com"
-               style="width:100%;padding:12px 16px;background:#2a1b12;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:14px;outline:none;transition:border-color .2s;"
-               onfocus="this.style.borderColor='#d5c4ae'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+      <div class="bd-field">
+        <label class="bd-lab ar" for="subClientEmail">📧 البريد الإلكتروني *</label>
+        <label class="bd-lab en" for="subClientEmail">📧 Email Address *</label>
+        <input type="email" id="subClientEmail" class="bd-in" placeholder="example@gmail.com">
       </div>
-      <div style="margin-bottom:20px;">
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="ar">📱 رقم الهاتف (واتساب) *</label>
-        <label style="display:block;font-size:12px;color:#b4a395;margin-bottom:6px;" class="en">📱 Phone Number (WhatsApp) *</label>
-        <input type="tel" id="subClientPhone" placeholder="مثال: 01012345678"
-               style="width:100%;padding:12px 16px;background:#2a1b12;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:14px;outline:none;transition:border-color .2s;"
-               onfocus="this.style.borderColor='#d5c4ae'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+      <div class="bd-field">
+        <label class="bd-lab ar" for="subClientPhone">📱 رقم الهاتف (واتساب) *</label>
+        <label class="bd-lab en" for="subClientPhone">📱 Phone Number (WhatsApp) *</label>
+        <input type="tel" id="subClientPhone" class="bd-in" placeholder="مثال: 01012345678">
       </div>
-      <div id="subStep2Error" style="display:none;color:#f87171;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:16px;"></div>
-      <div style="display:flex;gap:10px;">
-        <button onclick="subGoBack(1)" style="flex:1;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:13px;cursor:pointer;" class="ar">← رجوع</button>
-        <button onclick="subGoBack(1)" style="flex:1;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:13px;cursor:pointer;" class="en">← Back</button>
-        <button onclick="submitPersonalInfo()" class="btn-gold" style="flex:2;border:none;cursor:pointer;padding:12px;">
+      <div id="subStep2Error" class="bd-err"></div>
+      <div class="bd-actions">
+        <button onclick="subGoBack(1)" class="bd-btn-ghost ar">← رجوع</button>
+        <button onclick="subGoBack(1)" class="bd-btn-ghost en">← Back</button>
+        <button onclick="submitPersonalInfo()" class="btn-gold bd-btn">
           <span class="ar">التالي ← الدفع 💳</span>
           <span class="en">Next ← Payment 💳</span>
         </button>
@@ -1261,118 +1758,107 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
 
     <!-- ===== STEP 3: Payment ===== -->
     <div id="subStep3" style="display:none;">
-      <div style="background:rgba(213,196,174,.06);border:1px solid rgba(213,196,174,.15);border-radius:12px;padding:14px;margin-bottom:20px;">
-        <div style="font-size:12px;color:#d5c4ae;font-weight:700;margin-bottom:6px;" class="ar">✅ تم حفظ بياناتك — آخر خطوة!</div>
-        <div style="font-size:12px;color:#d5c4ae;font-weight:700;margin-bottom:6px;" class="en">✅ Details Saved — Final Step!</div>
-        <div id="subStep3ClientSummary" style="font-size:11px;color:#c4b5a6;line-height:1.8;"></div>
-        <div id="subPlanSummary" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(213,196,174,.15);font-size:12.5px;font-weight:800;color:#d5c4ae;"></div>
+      <div class="bd-box">
+        <div class="bd-box-t ar">✅ تم حفظ بياناتك — آخر خطوة!</div>
+        <div class="bd-box-t en">✅ Details Saved — Final Step!</div>
+        <div id="subStep3ClientSummary" class="bd-box-s" style="line-height:1.85;"></div>
+        <div id="subPlanSummary" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(159,196,222,.18);font-size:12.5px;font-weight:900;color:#EAF1F8;"></div>
       </div>
 
       <!-- ===== اختيار العملة ===== -->
-      <div style="background:#2a1b12;border:1px solid rgba(213,196,174,.2);border-radius:14px;padding:16px;margin-bottom:16px;">
-        <div class="ar" style="font-size:12px;color:#b4a395;margin-bottom:10px;">💱 اختار عملة الدفع</div>
-        <div class="en" style="font-size:12px;color:#b4a395;margin-bottom:10px;">💱 Choose payment coin</div>
+      <div class="bd-box" style="background:rgba(159,196,222,.07);border-color:rgba(159,196,222,.2);">
+        <div class="bd-lab ar">💱 اختار عملة الدفع</div>
+        <div class="bd-lab en">💱 Choose payment coin</div>
         <div id="subCoinPicker" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;"></div>
-        <div id="subCoinNote" class="ar" style="font-size:10.5px;color:#8a7a6d;margin-top:8px;line-height:1.7;">اختار العملة اللي هتبعت بيها — كل عملة ليها عنوانها وشبكتها، متبعتش على شبكة تانية.</div>
+        <div id="subCoinNote" class="ar" style="font-size:10.5px;color:#7C8FA1;margin-top:9px;line-height:1.7;">اختار العملة اللي هتبعت بيها — كل عملة ليها عنوانها وشبكتها، متبعتش على شبكة تانية.</div>
       </div>
 
       <!-- ===== صندوق الدفع ===== -->
-      <div style="background:linear-gradient(135deg,rgba(22,163,74,.08),rgba(20,184,166,.05));border:1px solid rgba(22,163,74,.25);border-radius:14px;padding:20px;margin-bottom:16px;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-          <div id="subCoinIcon" style="width:36px;height:36px;background:linear-gradient(135deg,#16a34a,#0d9488);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">₮</div>
+      <div class="bd-paybox">
+        <div class="bd-payhead">
+          <div id="subCoinIcon" class="bd-coinic">₮</div>
           <div>
-            <div style="font-weight:800;font-size:14px;color:#f7f0e6;" class="ar">ادفع رسوم الاشتراك بالعملة الرقمية</div>
-            <div style="font-weight:800;font-size:14px;color:#f7f0e6;" class="en">Pay Subscription in Crypto</div>
-            <div style="font-size:11px;color:#b4a395;" class="ar"><span id="subCoinNet">شبكة TRC20</span> — الرسوم <strong id="subFeeAmount" style="color:#4ade80;font-size:13px;">$490</strong> / <span id="subFeePeriod">شهر</span></div>
-            <div style="font-size:11px;color:#b4a395;" class="en"><span id="subCoinNetEn">TRC20 network</span> — fee <strong id="subFeeAmountEn" style="color:#4ade80;font-size:13px;">$490</strong> / <span id="subFeePeriodEn">month</span></div>
+            <div class="bd-paytitle ar">ادفع رسوم الاشتراك بالعملة الرقمية</div>
+            <div class="bd-paytitle en">Pay Subscription in Crypto</div>
+            <div class="bd-paysub ar"><span id="subCoinNet">شبكة TRC20</span> — الرسوم <strong id="subFeeAmount">$490</strong> / <span id="subFeePeriod">شهر</span></div>
+            <div class="bd-paysub en"><span id="subCoinNetEn">TRC20 network</span> — fee <strong id="subFeeAmountEn">$490</strong> / <span id="subFeePeriodEn">month</span></div>
           </div>
         </div>
 
         <div style="margin-bottom:10px;">
-          <div style="font-size:11px;color:#b4a395;margin-bottom:6px;" class="ar">📋 عنوان المحفظة (<span id="subCoinLabel">USDT TRC20</span>):</div>
-          <div style="font-size:11px;color:#b4a395;margin-bottom:6px;" class="en">📋 Wallet Address (<span id="subCoinLabelEn">USDT TRC20</span>):</div>
-          <div style="display:flex;align-items:center;gap:8px;background:#0d0d14;border:1px solid rgba(22,163,74,.3);border-radius:10px;padding:12px 14px;">
-            <span id="walletAddressText" style="font-family:monospace;font-size:12px;color:#4ade80;word-break:break-all;flex:1;letter-spacing:0.5px;direction:ltr;text-align:left;">TCgcm9mjvczppU2m2icr1STuDhqxoTppNG</span>
-            <button onclick="copyWalletAddress()" title="نسخ العنوان" style="background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);border-radius:7px;color:#4ade80;cursor:pointer;padding:6px 10px;font-size:12px;flex-shrink:0;font-family:Cairo,sans-serif;transition:all .2s;" onmouseover="this.style.background='rgba(74,222,128,.25)'" onmouseout="this.style.background='rgba(74,222,128,.15)'">
-              📋 <span class="ar">نسخ</span><span class="en">Copy</span>
-            </button>
+          <div class="bd-lab ar" style="margin-bottom:7px;">📋 عنوان المحفظة (<span id="subCoinLabel">USDT TRC20</span>):</div>
+          <div class="bd-lab en" style="margin-bottom:7px;">📋 Wallet Address (<span id="subCoinLabelEn">USDT TRC20</span>):</div>
+          <div class="bd-addr">
+            <span id="walletAddressText">TCgcm9mjvczppU2m2icr1STuDhqxoTppNG</span>
+            <button type="button" onclick="copyWalletAddress()" title="نسخ العنوان" class="bd-copy">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
           </div>
-          <div id="walletCopyMsg" style="display:none;font-size:11px;color:#4ade80;margin-top:4px;text-align:center;">✅ تم النسخ!</div>
+          <div id="walletCopyMsg" style="display:none;">✅ تم النسخ!</div>
           <!-- ===== QR للمحفظة — بيتولّد محلياً (أسود على أبيض + quiet zone أبيض) ===== -->
-          <div id="walletQrBox" style="margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:7px;">
-            <div id="walletQrCard" style="background:#ffffff;padding:10px;border-radius:12px;line-height:0;box-shadow:0 4px 14px rgba(0,0,0,.35);">
+          <div id="walletQrBox">
+            <div id="walletQrCard">
               <div id="walletQrCode" style="width:148px;height:148px;line-height:0;"></div>
             </div>
-            <div style="font-size:10.5px;color:#b4a395;line-height:1.6;" class="ar">امسح الكود بالمحفظة</div>
-            <div style="font-size:10.5px;color:#b4a395;line-height:1.6;" class="en">Scan with your wallet</div>
+            <div class="bd-qrhint ar">امسح الكود بالمحفظة</div>
+            <div class="bd-qrhint en">Scan with your wallet</div>
           </div>
         </div>
 
-        <div id="subNetWarn" style="background:rgba(213,196,174,.08);border:1px solid rgba(213,196,174,.2);border-radius:8px;padding:10px 12px;font-size:11px;color:#e0a96d;line-height:1.7;" class="ar">
+        <div id="subNetWarn" class="bd-warn ar">
           ⚠️ تأكد من اختيار شبكة <strong>TRC20</strong> عند الإرسال — أي شبكة أخرى ستؤدي لخسارة الأموال
         </div>
-        <div id="subNetWarnEn" style="background:rgba(213,196,174,.08);border:1px solid rgba(213,196,174,.2);border-radius:8px;padding:10px 12px;font-size:11px;color:#e0a96d;line-height:1.7;" class="en">
+        <div id="subNetWarnEn" class="bd-warn en">
           ⚠️ Make sure to select the <strong>TRC20</strong> network when sending — any other network will result in loss of funds
         </div>
       </div>
 
       <!-- ===== المبلغ + التحقق على الشبكة ===== -->
-      <div style="background:#2a1b12;border:1px solid rgba(213,196,174,.2);border-radius:14px;padding:18px;margin-bottom:16px;">
-        <div style="margin-bottom:8px;">
-          <div class="ar" style="font-size:12px;color:#b4a395;margin-bottom:2px;">💵 المبلغ المطلوب بالظبط</div>
-          <div class="en" style="font-size:12px;color:#b4a395;margin-bottom:2px;">💵 Exact amount to send</div>
-          <div id="subPayAmount" style="font-family:Cinzel,serif;font-size:22px;font-weight:800;color:#4ade80;letter-spacing:.5px;direction:ltr;text-align:right;margin-top:2px;">490.00 USDT</div>
-          <div id="subPayRate" style="font-size:10.5px;color:#8a7a6d;margin-top:4px;line-height:1.7;"></div>
+      <div class="bd-box" style="background:rgba(159,196,222,.07);border-color:rgba(159,196,222,.2);padding:18px;">
+        <div style="margin-bottom:10px;">
+          <div class="bd-lab ar" style="margin-bottom:2px;">💵 المبلغ المطلوب بالظبط</div>
+          <div class="bd-lab en" style="margin-bottom:2px;">💵 Exact amount to send</div>
+          <div id="subPayAmount" class="bd-amount">490.00 USDT</div>
+          <div id="subPayRate" class="bd-rate"></div>
         </div>
-        <div id="subPayAmountHint" class="ar" style="font-size:11px;color:#b4a395;line-height:1.7;margin-bottom:14px;">حوّل المبلغ ده بالظبط على عنوان المحفظة اللي فوق — شبكة TRC20 بس.</div>
-        <div id="subPayAmountHintEn" class="en" style="font-size:11px;color:#b4a395;line-height:1.7;margin-bottom:14px;">Send exactly this amount to the wallet above — TRC20 network only.</div>
+        <div id="subPayAmountHint" class="bd-hint ar">حوّل المبلغ ده بالظبط على عنوان المحفظة اللي فوق — شبكة TRC20 بس.</div>
+        <div id="subPayAmountHintEn" class="bd-hint en">Send exactly this amount to the wallet above — TRC20 network only.</div>
 
-        <div class="ar" style="font-size:12px;color:#b4a395;margin-bottom:6px;">🧾 رقم عملية التحويل (Transaction ID)</div>
-        <div class="en" style="font-size:12px;color:#b4a395;margin-bottom:6px;">🧾 Transaction ID (TXID)</div>
-        <input type="text" id="subTxHash" placeholder="Paste TXID — 64 hex characters" autocomplete="off" spellcheck="false" dir="ltr"
-               style="width:100%;padding:12px 14px;background:#0d0d14;border:1px solid rgba(213,196,174,.25);border-radius:10px;color:#f7f0e6;font-family:monospace;font-size:12px;outline:none;transition:border-color .2s;letter-spacing:.3px;"
-               onfocus="this.style.borderColor='#d5c4ae'" onblur="this.style.borderColor='rgba(213,196,174,.25)'">
-        <div id="subTxHint" class="ar" style="font-size:10.5px;color:#8a7a6d;margin-top:6px;line-height:1.7;">هتلاقي الرقم في المحفظة بعد التحويل، أو على tronscan.org.</div>
+        <div class="bd-lab ar" style="margin-bottom:6px;">🧾 رقم عملية التحويل (Transaction ID)</div>
+        <div class="bd-lab en" style="margin-bottom:6px;">🧾 Transaction ID (TXID)</div>
+        <input type="text" id="subTxHash" class="bd-tx" placeholder="Paste TXID — 64 hex characters" autocomplete="off" spellcheck="false" dir="ltr">
+        <div id="subTxHint" class="ar bd-rate">هتلاقي الرقم في المحفظة بعد التحويل، أو على tronscan.org.</div>
 
         <div id="subVerifyResult" style="display:none;"></div>
-        <button type="button" id="subSubmitBtn" onclick="finalSubmitSubscription()" class="btn-gold"
-                style="display:none;width:100%;margin-top:12px;border:none;cursor:pointer;padding:13px;">
+        <button type="button" id="subSubmitBtn" onclick="finalSubmitSubscription()" class="btn-gold bd-btn" style="display:none;margin-top:12px;">
           <span class="ar">✅ إرسال الطلب</span>
           <span class="en">✅ Submit Request</span>
         </button>
       </div>
 
-      <div id="subStep3Error" style="display:none;color:#f87171;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px;"></div>
-      <div style="display:flex;gap:10px;">
-        <button onclick="subGoBack(2)" style="flex:1;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:13px;cursor:pointer;" class="ar">← رجوع</button>
-        <button onclick="subGoBack(2)" style="flex:1;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#f7f0e6;font-family:Cairo,sans-serif;font-size:13px;cursor:pointer;" class="en">← Back</button>
-        <button type="button" id="subVerifyBtn" onclick="bdVerifyTx()" class="btn-gold"
-                style="flex:2;border:none;cursor:pointer;padding:12px;transition:all .2s;"
-                onmouseover="if(!this.disabled)this.style.opacity='.9'" onmouseout="if(!this.disabled)this.style.opacity='1'">
+      <div id="subStep3Error" class="bd-err"></div>
+      <div class="bd-actions">
+        <button onclick="subGoBack(2)" class="bd-btn-ghost ar">← رجوع</button>
+        <button onclick="subGoBack(2)" class="bd-btn-ghost en">← Back</button>
+        <button type="button" id="subVerifyBtn" onclick="bdVerifyTx()" class="btn-gold bd-btn">
           🔍 <span class="ar">تحقق من التحويل</span><span class="en">Verify transfer</span>
         </button>
       </div>
     </div>
 
     <!-- ===== STEP 4: Final Success ===== -->
-    <div id="subStep4" style="display:none;text-align:center;">
-      <div style="font-size:64px;margin-bottom:16px;">✅</div>
-      <div style="font-size:20px;font-weight:800;color:#00C896;margin-bottom:8px;" class="ar">تم إرسال طلبك!</div>
-      <div style="font-size:20px;font-weight:800;color:#00C896;margin-bottom:8px;" class="en">Request Sent!</div>
-      <p style="color:#b4a395;font-size:13px;line-height:1.9;margin-bottom:20px;" class="ar">
-        تم فتح واتساب ببياناتك — فاضل بس ترسل الرسالة 📲
-      </p>
-      <p style="color:#b4a395;font-size:13px;line-height:1.9;margin-bottom:20px;" class="en">
-        WhatsApp opened with your details — just send the message 📲
-      </p>
-      <button onclick="closeSubscribeModal()" class="btn-gold" style="border:none;cursor:pointer;padding:12px 40px;">
+    <div id="subStep4" class="bd-success" style="display:none;">
+      <div class="bd-check">✅</div>
+      <h3 class="ar">تم إرسال طلبك!</h3>
+      <h3 class="en">Request Sent!</h3>
+      <p class="ar">تم فتح واتساب ببياناتك — فاضل بس ترسل الرسالة 📲</p>
+      <p class="en">WhatsApp opened with your details — just send the message 📲</p>
+      <button onclick="closeSubscribeModal()" class="btn-gold bd-btn" style="width:auto;padding:12px 40px;">
         <span class="ar">إغلاق</span>
         <span class="en">Close</span>
       </button>
     </div>
   </div>
 </div>
-</div>
+
 
 <!-- ===== LOGIN MODAL ===== -->
 <div id="loginModalOverlay" onclick="if(event.target===this)closeLoginModal()">
@@ -1529,6 +2015,9 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
       </div>
       <div id="navResults" class="nav-item" onclick="showPage('results', this); loadResultsAdmin();">
         <span class="nav-icon">📸</span> نتائج العملاء
+      </div>
+      <div id="navViewAcc" class="nav-item" onclick="showPage('viewacc', this); loadViewAccAdmin();">
+        <span class="nav-icon">👁</span> حسابات المشاهدة
       </div>
       <div id="navJard" class="nav-item" onclick="showPage('jard', this)">
         <span class="nav-icon">📊</span> الجرد الشهري
@@ -2138,6 +2627,130 @@ body input, body textarea, body select, body [contenteditable="true"], body #wal
 
   <div id="resGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;"></div>
 </div>
+
+    <!-- ===== VIEW ACCOUNTS PAGE (حسابات المشاهدة) ===== -->
+    <div class="page" id="page-viewacc">
+      <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2>👁 حسابات المشاهدة</h2>
+          <p>الحسابات اللي بتظهر للزوار في الصفحة الرئيسية تحت «حسابات للمشاهدة»</p>
+        </div>
+        <button class="btn btn-primary" onclick="openVaModal()" style="width:auto;">➕ إضافة حساب</button>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:24px;">
+        <div class="stat-card blue">
+          <div class="stat-icon">👁</div>
+          <div class="stat-value" id="vaStatTotal">0</div>
+          <div class="stat-label">إجمالي الحسابات</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="vaStatActive">0</div>
+          <div class="stat-label">مفعّل على الموقع</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">💵</div>
+          <div class="stat-value" id="vaStatProfit">$0</div>
+          <div class="stat-label">مجموع الأرباح المعروضة</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <input type="text" id="vaSearch" placeholder="🔍 ابحث بالاسم أو السيرفر أو البروكر..." oninput="renderViewAccAdmin()"
+               style="width:100%;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:Cairo,sans-serif;font-size:14px;">
+      </div>
+
+      <div id="vaGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;"></div>
+
+      <div class="card" style="margin-top:20px;padding:16px;background:rgba(168,132,98,.06);border:1px solid rgba(168,132,98,.2);">
+        <div style="font-size:12.5px;color:var(--muted);line-height:2;">
+          <strong style="color:var(--accent);">ℹ️ ملاحظات:</strong><br>
+          • القسم في الموقع بيظهر بس لو فيه حساب واحد مفعّل على الأقل.<br>
+          • زرار «بيانات الدخول» بيظهر للزائر بس لو حطيت باسورد المشاهدة — استخدم باسورد المستثمر (Investor) مش الباسورد الرئيسي.<br>
+          • لو الجدول لسه مش متعمل، شغّل ملف <code style="color:var(--gold);">view_accounts.sql</code> في Supabase SQL Editor مرة واحدة.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== VIEW ACCOUNT MODAL ===== -->
+    <div class="modal-overlay" id="vaModal">
+      <div class="modal" style="width:640px;max-width:95vw;max-height:92vh;overflow-y:auto;">
+        <div class="modal-close" onclick="closeModal('vaModal')">✕</div>
+        <h3 id="vaModalTitle">👁 إضافة حساب مشاهدة</h3>
+        <input type="hidden" id="vaEditId" value="">
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label>اسم الحساب / العرض *</label>
+            <input type="text" id="vaTitle" placeholder="مثال: حساب ذهب — ٥ آلاف دولار">
+          </div>
+          <div class="form-group">
+            <label>السيرفر</label>
+            <input type="text" id="vaServer" placeholder="مثال: ICMarkets-Live12">
+          </div>
+          <div class="form-group">
+            <label>البروكر</label>
+            <input type="text" id="vaBroker" placeholder="مثال: IC Markets">
+          </div>
+          <div class="form-group">
+            <label>رقم الحساب</label>
+            <input type="text" id="vaAccNum" placeholder="12345678" inputmode="numeric" dir="ltr" style="text-align:left;">
+          </div>
+          <div class="form-group">
+            <label>باسورد المشاهدة (اختياري)</label>
+            <div style="position:relative;">
+              <input type="password" id="vaPass" placeholder="Investor password" autocomplete="off" style="width:100%;padding-left:44px;">
+              <button type="button" onclick="togglePassInput('vaPass', this)"
+                      style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;">👁</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>رأس المال ($)</label>
+            <input type="number" id="vaBalance" step="0.01" placeholder="5000">
+          </div>
+          <div class="form-group">
+            <label>الربح ($)</label>
+            <input type="number" id="vaProfit" step="0.01" placeholder="1250">
+          </div>
+          <div class="form-group">
+            <label>نسبة الربح %</label>
+            <input type="number" id="vaProfitPct" step="0.01" placeholder="25">
+          </div>
+          <div class="form-group">
+            <label>نسبة النجاح %</label>
+            <input type="number" id="vaWinRate" step="0.01" placeholder="78">
+          </div>
+          <div class="form-group">
+            <label>عدد الصفقات</label>
+            <input type="number" id="vaTrades" step="1" placeholder="142">
+          </div>
+          <div class="form-group">
+            <label>الترتيب</label>
+            <input type="number" id="vaSort" step="1" placeholder="0">
+          </div>
+          <div class="form-group form-full">
+            <label>رابط صورة (اختياري)</label>
+            <input type="url" id="vaImage" placeholder="https://..." dir="ltr" style="text-align:left;">
+          </div>
+          <div class="form-group form-full">
+            <label>ملاحظة</label>
+            <textarea id="vaNote" rows="2" placeholder="مثال: الحساب شغّال من ٣ شهور"></textarea>
+          </div>
+          <div class="form-group form-full">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="vaActive" checked style="width:16px;height:16px;">
+              <span>مفعّل — يظهر على الموقع</span>
+            </label>
+          </div>
+        </div>
+        <p class="error-msg" id="vaError" style="display:none;"></p>
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="saveVa()">💾 حفظ</button>
+          <button class="btn btn-ghost" onclick="closeModal('vaModal')">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
 
 <div class="page" id="page-cart">
       <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;">
@@ -3055,6 +3668,7 @@ async function doLogin() {
     document.getElementById('currentEmailDisp').value  = state.currentUser.email;
     document.getElementById('navFinance').style.display = user.role === 'admin' ? 'flex' : 'none';
     document.getElementById('navResults').style.display  = user.role === 'admin' ? 'flex' : 'none';
+    document.getElementById('navViewAcc').style.display   = user.role === 'admin' ? 'flex' : 'none';
     document.getElementById('navCart').style.display    = user.role === 'admin' ? 'flex' : 'none';
     document.getElementById('navJard').style.display    = user.role === 'admin' ? 'flex' : 'none';
     document.getElementById('navCompare').style.display = user.role === 'admin' ? 'flex' : 'none';
@@ -3183,7 +3797,7 @@ async function deleteResult(id) {
 }
 
 function showPage(page, el) {
-  if (page === 'results' && (!state.currentUser || state.currentUser.role !== 'admin')) { showToast('⚠️ الصفحة دي للمدير بس'); return; }
+  if ((page === 'results' || page === 'viewacc') && (!state.currentUser || state.currentUser.role !== 'admin')) { showToast('⚠️ الصفحة دي للمدير بس'); return; }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('page-' + page).classList.add('active');
@@ -3206,6 +3820,7 @@ function showPage(page, el) {
   if (page === 'accounts') { renderAccounts(); updateAccStats(); }
   if (page === 'daily') { loadDailyRecord(); }
   if (page === 'search') { window._lastSearchResults = state.customers; renderSearchTable(state.customers); }
+  if (page === 'viewacc') { window.loadViewAccAdmin(); }
 }
 
 function toggleSidebar() {
@@ -5461,8 +6076,8 @@ function bdSetPlan(p) {
   const pl = BD_PLANS[_bdPlan];
   document.querySelectorAll('#subPlanPicker [data-plan]').forEach(function(el){
     const on = el.dataset.plan === _bdPlan;
-    el.style.borderColor = on ? '#d5c4ae' : 'rgba(255,255,255,.1)';
-    el.style.background  = on ? 'rgba(213,196,174,.12)' : '#2a1b12';
+    el.style.borderColor = on ? '#9FC4DE' : 'rgba(159,196,222,.16)';
+    el.style.background  = on ? 'rgba(159,196,222,.14)' : 'rgba(255,255,255,.035)';
   });
   const a = document.getElementById('subFeeAmount');   if(a) a.textContent = '$' + pl.price;
   const b = document.getElementById('subFeePeriod');   if(b) b.textContent = pl.period;
@@ -5508,8 +6123,8 @@ function subShowStep(n) {
     const dot = document.getElementById('subStep'+i+'Dot');
     if(!dot) return;
     if(i < n) { dot.style.background='#00C896'; dot.style.color='#f7f0e6'; }
-    else if(i === n) { dot.style.background='#d5c4ae'; dot.style.color='#120c09'; }
-    else { dot.style.background='rgba(255,255,255,0.1)'; dot.style.color='#b4a395'; }
+    else if(i === n) { dot.style.background='#CFE3F2'; dot.style.color='#07090C'; }
+    else { dot.style.background='rgba(255,255,255,0.1)'; dot.style.color='#8FA3B5'; }
   });
   if(document.getElementById('subLine12')) document.getElementById('subLine12').style.background = n>=2?'#00C896':'rgba(255,255,255,0.1)';
   if(document.getElementById('subLine23')) document.getElementById('subLine23').style.background = n>=3?'#00C896':'rgba(255,255,255,0.1)';
@@ -5605,9 +6220,9 @@ function bdRenderCoins(){
   if (!box) return;
   box.innerHTML = BD_COIN_ORDER.map(function(k){
     const c = BD_COINS[k], on = (k === _bdCoin), ok = bdCoinReady(k);
-    return '<div data-coin="' + k + '" onclick="bdSetCoin(\'' + k + '\')" style="position:relative;cursor:' + (ok ? 'pointer' : 'not-allowed') + ';border:1px solid ' + (on ? '#d5c4ae' : 'rgba(255,255,255,.1)') + ';border-radius:10px;padding:11px 8px;text-align:center;background:' + (on ? 'rgba(213,196,174,.12)' : '#2a1b12') + ';transition:all .15s;opacity:' + (ok ? '1' : '.5') + ';">' +
+    return '<div data-coin="' + k + '" onclick="bdSetCoin(\'' + k + '\')" style="position:relative;cursor:' + (ok ? 'pointer' : 'not-allowed') + ';border:1px solid ' + (on ? '#9FC4DE' : 'rgba(159,196,222,.16)') + ';border-radius:10px;padding:11px 8px;text-align:center;background:' + (on ? 'rgba(159,196,222,.14)' : 'rgba(255,255,255,.035)') + ';transition:all .15s;opacity:' + (ok ? '1' : '.5') + ';">' +
       (ok ? '' : '<div style="position:absolute;top:-7px;left:8px;font-size:8px;font-weight:800;background:#8a7a6d;color:#1a120e;padding:2px 6px;border-radius:10px;">قريباً</div>') +
-      '<div style="font-size:15px;line-height:1;color:' + (on ? '#d5c4ae' : '#4ade80') + ';">' + c.icon + '</div>' +
+      '<div style="font-size:15px;line-height:1;color:' + (on ? '#CFE3F2' : '#9FC4DE') + ';">' + c.icon + '</div>' +
       '<div style="font-size:11.5px;font-weight:700;color:#f7f0e6;margin-top:6px;">' + c.name + '</div>' +
       '<div style="font-size:9.5px;color:#8a7a6d;margin-top:2px;">' + (c.sym === 'USDT' ? 'شبكة ' + c.net : c.net) + '</div>' +
     '</div>';
@@ -7695,7 +8310,8 @@ function updateSubscriptionStats() {
       const r = await fetch(SB_URL + '/reviews?select=*&order=created_at.desc&limit=9', { headers: HDR });
       const rows = r.ok ? await r.json() : [];
       if(!rows || !rows.length){
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#5C6373;font-size:12.5px;padding:26px 0;">لسه مفيش تقييمات. أول تقييم هيظهر هنا.</div>';
+        const _rs = document.getElementById('reviews');
+        if(_rs) _rs.style.display = 'none';
         return;
       }
       grid.innerHTML = rows.map(function(rv){
@@ -7742,106 +8358,6 @@ function updateSubscriptionStats() {
 
 <style id="bd-polish">
 html{scroll-behavior:smooth}
-#landingPage{
-  background:
-    radial-gradient(1100px 620px at 88% -8%, rgba(168,132,98,.22), transparent 62%),
-    radial-gradient(820px 520px at 6% 4%, rgba(213,196,174,.09), transparent 60%),
-    radial-gradient(900px 700px at 50% 120%, rgba(107,74,46,.22), transparent 65%),
-    linear-gradient(180deg,#120C09 0%,#1A120E 45%,#150E0A 100%);
-}
-#landingPage nav{
-  backdrop-filter:blur(18px) saturate(140%);
-  -webkit-backdrop-filter:blur(18px) saturate(140%);
-  background:rgba(18,12,9,.72);
-  border-bottom:1px solid rgba(213,196,174,.10);
-}
-#landingPage .gold{
-  background:linear-gradient(150deg,#EBDCC8,#C0A184);
-  color:#150E0A;
-  box-shadow:0 8px 24px rgba(213,196,174,.18);
-  transition:transform .18s ease, box-shadow .18s ease;
-}
-#landingPage .gold:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(213,196,174,.26)}
-#landingPage .ghost{transition:border-color .18s ease,background .18s ease}
-#landingPage .ghost:hover{border-color:rgba(213,196,174,.4);background:rgba(213,196,174,.06)}
-#landingPage .hero{padding-top:92px;min-height:820px}
-#landingPage h1{
-  font-size:clamp(38px,5.6vw,76px) !important;line-height:1.04 !important;letter-spacing:-0.025em !important;margin-top:26px !important;
-  background:linear-gradient(178deg,#F7F0E6 8%,#E3D2BC 46%,#A88462 100%);
-  -webkit-background-clip:text;background-clip:text;
-  filter:drop-shadow(0 10px 34px rgba(213,196,174,.14));
-}
-#landingPage .sub{letter-spacing:9px;opacity:1;color:#C0A184}
-#landingPage .lead{font-size:17px;line-height:1.95;color:#C6B7A8}
-#landingPage .eyebrow{
-  background:rgba(213,196,174,.09);border:1px solid rgba(213,196,174,.26);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);letter-spacing:2.6px;
-}
-#landingPage .cta1{
-  transition:transform .18s ease, box-shadow .22s ease, filter .18s ease;
-  box-shadow:0 16px 40px rgba(213,196,174,.22), inset 0 1px 0 rgba(255,255,255,.35);
-}
-#landingPage .cta1:hover{transform:translateY(-2px);box-shadow:0 22px 52px rgba(213,196,174,.32), inset 0 1px 0 rgba(255,255,255,.45);filter:brightness(1.03)}
-#landingPage .cta2{border:1px solid rgba(213,196,174,.28);background:rgba(213,196,174,.05);transition:transform .18s ease,border-color .18s ease,background .18s ease}
-#landingPage .cta2:hover{transform:translateY(-2px);border-color:rgba(213,196,174,.5);background:rgba(213,196,174,.09)}
-#landingPage .trust{color:#8C7C6E}
-#landingPage .card{
-  background:linear-gradient(165deg,#3A2418 0%,#2A1B12 45%,#1E150F 100%);
-  border:1px solid rgba(213,196,174,.18);border-radius:24px;
-  box-shadow:0 40px 90px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.03) inset,0 1px 0 rgba(255,255,255,.07) inset,0 0 120px -30px rgba(168,132,98,.45);
-  position:relative;overflow:hidden;
-}
-#landingPage .card:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 78% -10%, rgba(213,196,174,.16), transparent 60%)}
-#landingPage .card .chead{border-bottom:1px solid rgba(213,196,174,.12);position:relative;z-index:2}
-#landingPage .card .live{background:rgba(65,192,138,.12);border:1px solid rgba(65,192,138,.35);color:#7FDCB4}
-#landingPage .card .live i{box-shadow:0 0 0 0 rgba(65,192,138,.55);animation:bdlive 2.4s ease-out infinite}
-@keyframes bdlive{0%{box-shadow:0 0 0 0 rgba(65,192,138,.5)}70%{box-shadow:0 0 0 9px rgba(65,192,138,0)}100%{box-shadow:0 0 0 0 rgba(65,192,138,0)}}
-#landingPage .card .big{font-size:44px;letter-spacing:-1.6px;background:linear-gradient(180deg,#FBF5EC,#D9C7B2);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:2}
-#landingPage .card .mini3 > div{background:rgba(213,196,174,.05);border:1px solid rgba(213,196,174,.13);border-radius:14px;transition:background .18s ease,border-color .18s ease}
-#landingPage .card .mini3 > div:hover{background:rgba(213,196,174,.09);border-color:rgba(213,196,174,.24)}
-#landingPage .strip{background:linear-gradient(180deg,rgba(213,196,174,.055),rgba(213,196,174,.015));border-top:1px solid rgba(213,196,174,.12);border-bottom:1px solid rgba(213,196,174,.12);backdrop-filter:blur(6px)}
-#landingPage .strip > div{border-color:rgba(213,196,174,.12)!important}
-#landingPage .strip b{background:linear-gradient(180deg,#F7F0E6,#C6A98A);-webkit-background-clip:text;background-clip:text;color:transparent}
-#landingPage section{padding:96px 56px}
-#landingPage .sh .k{display:inline-flex;align-items:center;gap:10px;color:#C0A184;letter-spacing:3px;font-size:11px}
-#landingPage .sh .k:before,#landingPage .sh .k:after{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,rgba(213,196,174,.6),transparent)}
-#landingPage .sh h2{font-size:36px;letter-spacing:-.8px;color:#F7F0E6}
-#landingPage .sh p{color:#A99A8C;font-size:13.5px;line-height:1.9}
-#landingPage .term{background:linear-gradient(168deg,rgba(58,36,24,.72),rgba(30,21,15,.72));border:1px solid rgba(213,196,174,.13);border-radius:20px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;position:relative;overflow:hidden}
-#landingPage .term:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 60% at 80% 0%,rgba(213,196,174,.10),transparent 60%);opacity:0;transition:opacity .25s ease}
-#landingPage .term:hover{transform:translateY(-4px);border-color:rgba(213,196,174,.32);box-shadow:0 22px 48px -18px rgba(0,0,0,.8)}
-#landingPage .term:hover:before{opacity:1}
-#landingPage .term .n{font-size:11px;letter-spacing:2px;color:#C0A184;background:rgba(213,196,174,.10);border:1px solid rgba(213,196,174,.20);border-radius:999px;padding:3px 9px;display:inline-block}
-#landingPage .term h3{color:#F2E9DE;font-size:15px}
-#landingPage .feat{background:linear-gradient(168deg,rgba(58,36,24,.60),rgba(30,21,15,.60));border:1px solid rgba(213,196,174,.12);border-radius:20px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-#landingPage .feat:hover{transform:translateY(-4px);border-color:rgba(213,196,174,.30);box-shadow:0 22px 48px -18px rgba(0,0,0,.8)}
-#landingPage .feat .ic{background:linear-gradient(160deg,rgba(213,196,174,.16),rgba(168,132,98,.08));border:1px solid rgba(213,196,174,.22);color:#EBDCC8;border-radius:14px}
-#landingPage .feat h3{color:#F2E9DE}
-#landingPage .plan2{background:linear-gradient(170deg,rgba(58,36,24,.55),rgba(26,18,14,.85));border:1px solid rgba(213,196,174,.14);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-#landingPage .plan2:hover{transform:translateY(-5px);border-color:rgba(213,196,174,.3)}
-#landingPage .plan2.best{background:linear-gradient(170deg,rgba(168,132,98,.20),rgba(58,36,24,.85) 45%,rgba(26,18,14,.95));border-color:rgba(213,196,174,.42);box-shadow:0 34px 80px -24px rgba(0,0,0,.85),0 0 90px -30px rgba(213,196,174,.45);transform:translateY(-8px)}
-#landingPage .plan2.best:hover{transform:translateY(-12px)}
-#landingPage .plan2 .amt{background:linear-gradient(180deg,#FBF5EC,#D2BFA8);-webkit-background-clip:text;background-clip:text;color:transparent}
-#landingPage .plan2 .go{transition:transform .18s ease,filter .18s ease}
-#landingPage .plan2 .go:hover{transform:translateY(-1px);filter:brightness(1.05)}
-#landingPage .plan2 .badge{box-shadow:0 8px 22px rgba(213,196,174,.28)}
-#landingPage .faq > div,#landingPage .faq .pm{transition:background .18s ease,border-color .18s ease}
-#landingPage .faq .pm:hover{background:rgba(213,196,174,.05)}
-#landingPage .contact{background:linear-gradient(165deg,rgba(58,36,24,.75),rgba(26,18,14,.9));border:1px solid rgba(213,196,174,.16);border-radius:26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 110px -40px rgba(168,132,98,.5);position:relative;overflow:hidden}
-#landingPage .contact:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 60% at 50% -10%,rgba(213,196,174,.14),transparent 65%)}
-#landingPage .contact .phone{color:#F2E9DE;letter-spacing:1px}
-#landingPage footer{border-top:1px solid rgba(213,196,174,.10);background:rgba(18,12,9,.6)}
-#landingPage .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
-#landingPage .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){#landingPage .rv{opacity:1;transform:none;transition:none}}
-@media (max-width:900px){
-  #landingPage h1{font-size:52px;letter-spacing:-1.4px}
-  #landingPage section{padding:64px 20px}
-  #landingPage .sh h2{font-size:27px}
-  #landingPage .plan2.best{transform:none}
-  #landingPage .card .big{font-size:34px}
-}
-
 
 /* BUTTONS & INPUTS clarity */
 .btn-primary{ color:#1A120E !important; font-weight:800 !important; box-shadow:0 6px 18px rgba(213,196,174,.22); }
@@ -7872,12 +8388,23 @@ html{scroll-behavior:smooth}
 <script>
 (function(){
   try{
-    if(!('IntersectionObserver' in window)){return;}
-    var els=document.querySelectorAll('#landingPage .term, #landingPage .feat, #landingPage .plan2, #landingPage .sh, #landingPage .contact, #landingPage .strip');
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    els.forEach(function(el,i){ el.classList.add('rv'); el.style.transitionDelay=((i%6)*55)+'ms'; io.observe(el); });
+    var nav = document.getElementById('bdNav');
+    if(nav){
+      var onScroll = function(){ nav.classList.toggle('scrolled', (window.scrollY || document.documentElement.scrollTop) > 8); };
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+    }
+    if(!('IntersectionObserver' in window)){ return; }
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
+    var els = document.querySelectorAll('#landingPage .feat, #landingPage .term, #landingPage .plan2, #landingPage .sh, #landingPage .contact, #landingPage .strip, #landingPage .step');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    els.forEach(function(el,i){
+      el.classList.add('rv');
+      el.style.transitionDelay = ((i % 3) * 70) + 'ms';
+      io.observe(el);
+    });
   }catch(e){}
 })();
 </script>
@@ -7966,5 +8493,1720 @@ body:not(.role-admin) .stat-card.admin-only-stat{ display:none !important; }
   if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
 })();
 </script>
+
+<style id="bd-landing-v2">
+/* ===================== BLACK DIAMOND — LANDING v2 ===================== */
+/* كل حاجة هنا محصورة جوه #landingPage أو #subscribeModalOverlay — مفيش لمس للوحة المدير ولا بوابة العميل */
+
+#landingPage{
+  --bg:#0F0A07;
+  --bg-2:#15100B;
+  --panel:#1C130D;
+  --card:#241811;
+  --card-2:#2E1D13;
+  --line:rgba(213,196,174,.12);
+  --line-2:rgba(213,196,174,.22);
+  --line-3:rgba(213,196,174,.34);
+  --gold:#D5C4AE;
+  --gold-2:#C0A184;
+  --gold-3:#EBDCC8;
+  --gold-deep:#A88462;
+  --txt:#F7F0E6;
+  --mut:#B7A697;
+  --mut-2:#8B7A6B;
+  --green:#41C08A;
+  --r:20px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --shadow:0 30px 70px -28px rgba(0,0,0,.85);
+  position:relative;
+  display:block;
+  width:100%;
+  font-family:'Cairo',sans-serif;
+  color:var(--txt);
+  overflow-x:hidden;
+  overflow-x:clip;
+  background:
+    radial-gradient(1150px 680px at 84% -14%, rgba(168,132,98,.24), transparent 62%),
+    radial-gradient(900px 560px at 6% -2%, rgba(213,196,174,.09), transparent 60%),
+    radial-gradient(1000px 780px at 50% 116%, rgba(122,74,40,.20), transparent 66%),
+    linear-gradient(180deg,#0F0A07 0%,#15100B 46%,#100B08 100%);
+}
+#landingPage *{box-sizing:border-box}
+#landingPage a{text-decoration:none;color:inherit}
+#landingPage img{max-width:100%}
+
+/* شبكة خفيفة + وهج متحرك */
+#landingPage .bd-aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#landingPage .bd-aurora i{position:absolute;display:block;border-radius:50%;filter:blur(70px);opacity:.5}
+#landingPage .bd-aurora i:nth-child(1){
+  width:620px;height:520px;top:-180px;left:-120px;
+  background:radial-gradient(circle,rgba(213,196,174,.30),transparent 68%);
+  animation:bdDrift 22s var(--ease) infinite alternate;
+}
+#landingPage .bd-aurora i:nth-child(2){
+  width:560px;height:460px;top:12%;right:-160px;
+  background:radial-gradient(circle,rgba(190,116,66,.28),transparent 68%);
+  animation:bdDrift 27s var(--ease) 2s infinite alternate-reverse;
+}
+@keyframes bdDrift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(40px,50px,0) scale(1.12)}
+}
+#landingPage::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 10%,transparent 72%);
+  mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 10%,transparent 72%);
+}
+#landingPage > *{position:relative;z-index:1}
+
+/* ===== NAVBAR ===== */
+#landingPage nav.bd-nav{
+  position:sticky;top:0;z-index:60;
+  height:76px;display:flex;align-items:center;gap:0;
+  padding:0;border:0;
+  background:rgba(12,8,5,.55);
+  border-bottom:1px solid rgba(213,196,174,.09);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  backdrop-filter:blur(20px) saturate(160%);
+  transition:background .3s var(--ease),border-color .3s var(--ease);
+}
+#landingPage nav.bd-nav.scrolled{background:rgba(10,7,4,.86);border-bottom-color:rgba(213,196,174,.16)}
+#landingPage .bd-nav-in{
+  width:100%;max-width:1220px;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;gap:30px;
+}
+#landingPage .brand{display:flex;align-items:center;gap:12px;min-width:0}
+#landingPage .mark{
+  position:relative;width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+  background:linear-gradient(150deg,#F3E6D5,#C0A184);
+  display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 10px 26px -8px rgba(213,196,174,.55),inset 0 1px 0 rgba(255,255,255,.55);
+}
+#landingPage .mark svg{width:20px;height:20px;fill:none;stroke:#241710;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#landingPage .mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#landingPage .brand-tx{display:flex;flex-direction:column;min-width:0}
+#landingPage .brand-tx b{font-size:14px;font-weight:900;letter-spacing:2.4px;line-height:1.15;color:#F7F0E6}
+#landingPage .brand-tx i{font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:3.4px;color:var(--gold-deep);margin-top:3px}
+#landingPage .links{display:flex;align-items:center;gap:2px;margin:0 8px}
+#landingPage .links a{
+  font-size:12.5px;font-weight:700;color:#B7A697;
+  padding:9px 14px;border-radius:11px;transition:color .18s var(--ease),background .18s var(--ease);
+}
+#landingPage .links a:hover{color:#F7F0E6;background:rgba(213,196,174,.08)}
+#landingPage .navr{margin-inline-start:auto;display:flex;align-items:center;gap:9px}
+#landingPage .bd-ghost{
+  height:40px;padding:0 18px;border-radius:12px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:700;color:#EDE3D6;
+  border:1px solid rgba(213,196,174,.22);background:rgba(255,255,255,.02);
+  cursor:pointer;transition:.18s var(--ease);
+}
+#landingPage .bd-ghost:hover{border-color:rgba(213,196,174,.45);background:rgba(213,196,174,.07)}
+#landingPage .bd-gold{
+  position:relative;overflow:hidden;
+  height:40px;padding:0 20px;border-radius:12px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:900;color:#150E0A;cursor:pointer;
+  background:linear-gradient(150deg,#F0E2D0,#C0A184);
+  box-shadow:0 12px 28px -12px rgba(213,196,174,.7),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .18s var(--ease),box-shadow .22s var(--ease),filter .18s var(--ease);
+}
+#landingPage .bd-gold:hover{transform:translateY(-1px);filter:brightness(1.04);box-shadow:0 16px 34px -12px rgba(213,196,174,.8),inset 0 1px 0 rgba(255,255,255,.7)}
+#landingPage .bd-gold:active{transform:translateY(0) scale(.99)}
+#landingPage .bd-gold::after{
+  content:"";position:absolute;top:0;bottom:0;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-160%);animation:bdSheen 6.5s var(--ease) 1.6s infinite;
+}
+@keyframes bdSheen{0%,70%{transform:translateX(-160%)}100%{transform:translateX(260%)}}
+
+/* ===== HERO ===== */
+#landingPage .bd-hero{position:relative;z-index:1;padding:0}
+#landingPage .bd-hero-in{
+  max-width:1220px;margin:0 auto;padding:46px 32px 34px;
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:52px;align-items:center;
+  min-height:min(650px,calc(100vh - 76px));
+}
+#landingPage .bd-hero-copy{min-width:0}
+#landingPage .eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11px;font-weight:800;letter-spacing:2.2px;color:#E4D5C3;
+  background:linear-gradient(160deg,rgba(213,196,174,.16),rgba(213,196,174,.05));
+  border:1px solid rgba(213,196,174,.28);
+  padding:8px 16px;border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#landingPage .eyebrow i{
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 0 rgba(213,196,174,.6);animation:bdPulse 2.6s ease-out infinite;
+}
+@keyframes bdPulse{0%{box-shadow:0 0 0 0 rgba(213,196,174,.55)}70%{box-shadow:0 0 0 8px rgba(213,196,174,0)}100%{box-shadow:0 0 0 0 rgba(213,196,174,0)}}
+#landingPage .bd-hero h1{
+  margin-top:24px;
+  font-size:clamp(46px,5.6vw,84px) !important;
+  font-weight:900;line-height:1.01;letter-spacing:-.02em;
+  background:linear-gradient(176deg,#FFFBF5 6%,#EBDCC8 44%,#A88462 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 16px 44px rgba(213,196,174,.16));
+}
+#landingPage .sub{
+  margin-top:16px;font-size:12.5px;font-weight:800;
+  letter-spacing:10px;color:#C0A184;
+}
+#landingPage .lead{
+  margin-top:22px;max-width:530px;
+  font-size:16.5px;line-height:1.95;color:#C6B7A8;font-weight:400;
+}
+#landingPage .ctas{display:flex;align-items:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+#landingPage .cta1{
+  position:relative;overflow:hidden;
+  height:58px;padding:0 30px;border-radius:15px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:15px;font-weight:900;color:#150E0A;cursor:pointer;
+  background:linear-gradient(150deg,#F5E9D8,#C0A184);
+  box-shadow:0 22px 46px -18px rgba(213,196,174,.75),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .18s var(--ease),box-shadow .24s var(--ease),filter .18s var(--ease);
+}
+#landingPage .cta1:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 28px 58px -18px rgba(213,196,174,.85),inset 0 1px 0 rgba(255,255,255,.7)}
+#landingPage .cta1:active{transform:translateY(0) scale(.995)}
+#landingPage .cta1::after{
+  content:"";position:absolute;top:0;bottom:0;width:40%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:translateX(-170%);animation:bdSheen 5.5s var(--ease) 1s infinite;
+}
+#landingPage .cta2{
+  height:58px;padding:0 26px;border-radius:15px;
+  display:inline-flex;align-items:center;
+  font-size:14px;font-weight:700;color:#EDE3D6;
+  border:1px solid rgba(213,196,174,.26);background:rgba(213,196,174,.045);
+  transition:.18s var(--ease);
+}
+#landingPage .cta2:hover{transform:translateY(-2px);border-color:rgba(213,196,174,.5);background:rgba(213,196,174,.09)}
+#landingPage .trust{display:flex;align-items:center;gap:22px;margin-top:32px;flex-wrap:wrap}
+#landingPage .trust span{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#9A8A7B}
+#landingPage .trust svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== كارت الأداء ===== */
+#landingPage .bd-hero-visual{position:relative;min-width:0}
+#landingPage .bd-hero-visual::before{
+  content:"";position:absolute;inset:-14% -10% -18% -10%;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(213,196,174,.20),transparent 72%);
+  filter:blur(18px);
+}
+#landingPage .card{
+  position:relative;z-index:1;
+  background:linear-gradient(165deg,#3B2517 0%,#2A1B12 46%,#1D140E 100%);
+  border:1px solid rgba(213,196,174,.20);
+  border-radius:26px;padding:22px;
+  box-shadow:0 44px 90px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08),0 0 120px -40px rgba(168,132,98,.5);
+  overflow:hidden;
+}
+#landingPage .card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 82% -12%,rgba(213,196,174,.18),transparent 60%);
+}
+#landingPage .chead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(213,196,174,.13);position:relative;z-index:2}
+#landingPage .chead b{font-size:12.5px;font-weight:800;color:#F0E6D9;letter-spacing:.2px}
+#landingPage .live{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:800;color:#8FE0BC;
+  background:rgba(65,192,138,.12);border:1px solid rgba(65,192,138,.32);
+  padding:4px 10px;border-radius:999px;
+}
+#landingPage .live i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(65,192,138,.6);animation:bdLive 2.4s ease-out infinite}
+@keyframes bdLive{0%{box-shadow:0 0 0 0 rgba(65,192,138,.55)}70%{box-shadow:0 0 0 8px rgba(65,192,138,0)}100%{box-shadow:0 0 0 0 rgba(65,192,138,0)}}
+#landingPage .bd-pc-main{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:16px;position:relative;z-index:2}
+#landingPage .bd-pc-lbl{font-size:11px;font-weight:700;color:#9A8A7B}
+#landingPage .big{
+  margin-top:6px;font-size:clamp(30px,3.4vw,42px);font-weight:900;letter-spacing:-1.6px;line-height:1.05;
+  background:linear-gradient(178deg,#FFFBF5,#D9C3A6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#landingPage .big small{font-size:.42em;font-weight:800;letter-spacing:0;color:#8B7A6B;-webkit-text-fill-color:#8B7A6B}
+#landingPage .delta{margin-top:8px;font-size:11.5px;font-weight:800;color:#6FD3A4;letter-spacing:.2px}
+#landingPage .bd-ring{position:relative;width:92px;height:92px;flex:0 0 92px}
+#landingPage .bd-ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+#landingPage .bd-ring .trk{fill:none;stroke:rgba(255,255,255,.08);stroke-width:8}
+#landingPage .bd-ring .bar{fill:none;stroke:url(#bdRingGrad);stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 7px rgba(213,196,174,.55))}
+#landingPage .bd-ring-mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+#landingPage .bd-ring-mid b{font-size:19px;font-weight:900;letter-spacing:-.6px;background:linear-gradient(160deg,#F7EFE3,#C9AE8C);-webkit-background-clip:text;background-clip:text;color:transparent}
+#landingPage .bd-ring-mid span{display:block;font-size:8.5px;font-weight:800;color:#8B7A6B;margin-top:2px}
+#landingPage .bd-spark{display:block;width:100%;height:118px;margin-top:6px;position:relative;z-index:2;overflow:hidden}
+#landingPage .mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px;position:relative;z-index:2}
+#landingPage .mini3 > div{
+  background:rgba(213,196,174,.05);border:1px solid rgba(213,196,174,.13);
+  border-radius:14px;padding:10px 11px;transition:.18s var(--ease);
+}
+#landingPage .mini3 > div:hover{background:rgba(213,196,174,.09);border-color:rgba(213,196,174,.24)}
+#landingPage .mini3 span{display:block;font-size:9.5px;font-weight:700;color:#8B7A6B}
+#landingPage .mini3 b{display:block;margin-top:5px;font-size:14.5px;font-weight:900;color:#F3EADF;letter-spacing:-.3px;white-space:nowrap}
+#landingPage .bd-note{
+  margin-top:13px;padding:9px 11px;position:relative;z-index:2;
+  border:1px dashed rgba(213,196,174,.30);border-radius:11px;
+  font-size:10.5px;line-height:1.75;color:#A2937F;text-align:center;
+  background:rgba(0,0,0,.14);
+}
+
+/* ===== شريط الأرقام ===== */
+#landingPage .strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  max-width:1220px;margin:8px auto 0;padding:26px 32px 30px;
+  border-top:1px solid rgba(213,196,174,.10);
+  border-bottom:1px solid rgba(213,196,174,.10);
+  background:linear-gradient(180deg,rgba(213,196,174,.05),rgba(213,196,174,.012));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border-radius:0;
+}
+#landingPage .strip > div{text-align:center;padding:0 10px;border-inline-start:1px solid rgba(213,196,174,.12)}
+#landingPage .strip > div:first-child{border-inline-start:0}
+#landingPage .strip b{
+  display:block;font-size:clamp(20px,2.3vw,27px);font-weight:900;letter-spacing:-.8px;
+  background:linear-gradient(178deg,#FFFBF5,#C6A98A);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;
+}
+#landingPage .strip span{display:block;margin-top:6px;font-size:11px;font-weight:700;color:#8B7A6B}
+
+/* ===== عناوين الأقسام ===== */
+#landingPage section{padding:84px 32px;position:relative;z-index:1}
+#landingPage .bd-sec-in{max-width:1220px;margin:0 auto}
+#landingPage .sh{text-align:center;margin-bottom:44px}
+#landingPage .sh .k{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10.5px;font-weight:900;letter-spacing:3px;color:#C0A184;
+}
+#landingPage .sh .k::before,#landingPage .sh .k::after{
+  content:"";width:30px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(213,196,174,.65),transparent);
+}
+#landingPage .sh h2{
+  margin-top:14px;font-size:clamp(26px,3.4vw,40px) !important;font-weight:900;letter-spacing:-.8px;
+  background:linear-gradient(178deg,#FFFBF5,#E0CDB6 70%,#C0A184);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#landingPage .sh p{margin-top:12px;font-size:13.5px;line-height:1.9;color:#A99A8C}
+
+/* ===== المميزات ===== */
+#landingPage .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#landingPage .feat{
+  position:relative;overflow:hidden;
+  background:linear-gradient(168deg,rgba(58,36,24,.62),rgba(28,19,13,.72));
+  border:1px solid rgba(213,196,174,.12);
+  border-radius:20px;padding:26px 24px;
+  transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease);
+}
+#landingPage .feat::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(90% 60% at 78% 0%,rgba(213,196,174,.14),transparent 62%);
+  transition:opacity .28s var(--ease);
+}
+#landingPage .feat:hover{transform:translateY(-4px);border-color:rgba(213,196,174,.32);box-shadow:0 26px 54px -24px rgba(0,0,0,.85)}
+#landingPage .feat:hover::before{opacity:1}
+#landingPage .feat .ic{
+  width:46px;height:46px;border-radius:14px;margin-bottom:18px;
+  display:grid;place-items:center;
+  background:linear-gradient(160deg,rgba(213,196,174,.20),rgba(168,132,98,.07));
+  border:1px solid rgba(213,196,174,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 24px -14px rgba(213,196,174,.8);
+}
+#landingPage .feat .ic svg{width:21px;height:21px;fill:none;stroke:#EBDCC8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#landingPage .feat b{display:block;font-size:15px;font-weight:800;color:#F3EADF;letter-spacing:-.1px}
+#landingPage .feat p{margin-top:9px;font-size:12.5px;line-height:1.85;color:#A99A8C}
+
+/* ===== الأسعار ===== */
+#landingPage .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+#landingPage .plan2{
+  position:relative;
+  background:linear-gradient(172deg,rgba(58,36,24,.58),rgba(24,17,12,.92));
+  border:1px solid rgba(213,196,174,.14);
+  border-radius:24px;padding:30px 26px;
+  transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease);
+}
+#landingPage .plan2:hover{transform:translateY(-5px);border-color:rgba(213,196,174,.32);box-shadow:0 30px 64px -28px rgba(0,0,0,.9)}
+#landingPage .plan2.best{
+  background:linear-gradient(172deg,rgba(168,132,98,.24),rgba(58,36,24,.86) 46%,rgba(22,15,11,.96));
+  border-color:rgba(213,196,174,.44);
+  box-shadow:0 36px 84px -26px rgba(0,0,0,.9),0 0 100px -34px rgba(213,196,174,.55);
+  transform:translateY(-10px);
+}
+#landingPage .plan2.best:hover{transform:translateY(-14px)}
+#landingPage .plan2 .badge{
+  position:absolute;top:-12px;inset-inline-start:26px;
+  font-size:10px;font-weight:900;letter-spacing:.8px;color:#150E0A;
+  background:linear-gradient(150deg,#F3E6D5,#C0A184);
+  padding:5px 13px;border-radius:999px;
+  box-shadow:0 10px 24px -10px rgba(213,196,174,.9);
+}
+#landingPage .plan2 .tag{
+  display:inline-flex;align-items:center;
+  font-size:10.5px;font-weight:900;letter-spacing:1.8px;color:#D9C4A8;
+  background:rgba(213,196,174,.10);border:1px solid rgba(213,196,174,.18);
+  padding:5px 13px;border-radius:999px;
+}
+#landingPage .plan2 .amt{
+  margin-top:18px;line-height:1;font-weight:900;letter-spacing:-2px;
+  font-size:clamp(40px,4.6vw,54px);
+  background:linear-gradient(180deg,#FFFBF5,#D2BFA8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;
+}
+#landingPage .plan2 .amt small{font-size:12.5px;font-weight:700;letter-spacing:0;color:#8B7A6B;-webkit-text-fill-color:#8B7A6B}
+#landingPage .plan2 .save{margin-top:11px;font-size:11.5px;font-weight:800;color:#6FD3A4}
+#landingPage .plan2 .save.mut{color:#8B7A6B;font-weight:700}
+#landingPage .plan2 .plist{
+  margin-top:22px;padding-top:20px;border-top:1px solid rgba(213,196,174,.13);
+  display:flex;flex-direction:column;gap:11px;
+}
+#landingPage .plan2 .plist span{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.65;color:#B7A697}
+#landingPage .plan2 .plist svg{width:14px;height:14px;flex:0 0 14px;margin-top:4px;fill:none;stroke:var(--gold);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#landingPage .plan2 .go{
+  margin-top:24px;height:48px;border-radius:14px;
+  display:grid;place-items:center;cursor:pointer;
+  font-size:13.5px;font-weight:900;
+  border:1px solid rgba(213,196,174,.26);
+  background:rgba(255,255,255,.035);color:#F3EADF;
+  transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease);
+}
+#landingPage .plan2 .go:hover{transform:translateY(-1px);background:rgba(213,196,174,.10);border-color:rgba(213,196,174,.4)}
+#landingPage .plan2.best .go{
+  border:0;color:#150E0A;
+  background:linear-gradient(150deg,#F5E9D8,#C0A184);
+  box-shadow:0 18px 38px -16px rgba(213,196,174,.85),inset 0 1px 0 rgba(255,255,255,.6);
+}
+#landingPage .plan2.best .go:hover{filter:brightness(1.04);box-shadow:0 22px 46px -16px rgba(213,196,174,.95),inset 0 1px 0 rgba(255,255,255,.7)}
+
+/* ===== الشروط ===== */
+#landingPage .terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#landingPage .term{
+  position:relative;overflow:hidden;
+  background:linear-gradient(168deg,rgba(58,36,24,.55),rgba(26,18,13,.72));
+  border:1px solid rgba(213,196,174,.12);
+  border-radius:18px;padding:22px;
+  transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease);
+}
+#landingPage .term::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(90% 60% at 82% 0%,rgba(213,196,174,.12),transparent 60%);
+  transition:opacity .26s var(--ease);
+}
+#landingPage .term:hover{transform:translateY(-4px);border-color:rgba(213,196,174,.30);box-shadow:0 24px 50px -24px rgba(0,0,0,.85)}
+#landingPage .term:hover::before{opacity:1}
+#landingPage .term .n{
+  display:inline-block;font-size:11px;font-weight:900;letter-spacing:1.8px;color:#C0A184;
+  background:rgba(213,196,174,.10);border:1px solid rgba(213,196,174,.20);
+  border-radius:999px;padding:3px 10px;
+}
+#landingPage .term b{display:block;margin-top:12px;font-size:14px;font-weight:800;color:#F3EADF}
+#landingPage .term p{margin-top:8px;font-size:12px;line-height:1.85;color:#A99A8C}
+
+/* ===== الأسئلة الشائعة ===== */
+#landingPage .faq{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+#landingPage .faq details{
+  background:linear-gradient(168deg,rgba(52,32,21,.62),rgba(26,18,13,.72));
+  border:1px solid rgba(213,196,174,.12);
+  border-radius:16px;overflow:hidden;
+  transition:border-color .22s var(--ease),background .22s var(--ease);
+}
+#landingPage .faq details[open]{border-color:rgba(213,196,174,.30);background:linear-gradient(168deg,rgba(62,38,25,.72),rgba(28,19,13,.82))}
+#landingPage .faq summary{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 20px;font-size:13.5px;font-weight:800;color:#F0E6D9;
+}
+#landingPage .faq summary::-webkit-details-marker{display:none}
+#landingPage .faq summary .pm{
+  width:26px;height:26px;flex:0 0 26px;border-radius:9px;
+  display:grid;place-items:center;
+  font-size:15px;font-weight:700;line-height:1;color:#E0CDB6;
+  border:1px solid rgba(213,196,174,.24);background:rgba(213,196,174,.07);
+  transition:transform .26s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+}
+#landingPage .faq details[open] summary .pm{transform:rotate(45deg);background:rgba(213,196,174,.18);border-color:rgba(213,196,174,.4)}
+#landingPage .faq details p{padding:0 20px 20px;font-size:12.5px;line-height:1.9;color:#A99A8C}
+
+/* ===== دعوة للتواصل ===== */
+#landingPage .contact{
+  position:relative;overflow:hidden;
+  max-width:1220px;margin:0 auto;padding:58px 40px;text-align:center;
+  border-radius:28px;
+  background:linear-gradient(165deg,rgba(62,38,25,.82),rgba(20,14,10,.92));
+  border:1px solid rgba(213,196,174,.18);
+  box-shadow:0 44px 96px -34px rgba(0,0,0,.9),0 0 120px -44px rgba(168,132,98,.55);
+}
+#landingPage .contact::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 62% at 50% -14%,rgba(213,196,174,.18),transparent 66%);
+}
+#landingPage .contact > *{position:relative}
+#landingPage .contact h2{
+  font-size:clamp(23px,2.9vw,34px) !important;font-weight:900;letter-spacing:-.6px;
+  background:linear-gradient(178deg,#FFFBF5,#E0CDB6 72%,#C0A184);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#landingPage .contact p{margin-top:12px;font-size:13.5px;color:#A99A8C}
+#landingPage .phone{
+  display:inline-flex;align-items:center;gap:10px;margin-top:24px;
+  font-size:clamp(17px,2.2vw,22px);font-weight:900;color:#F3EADF;
+  letter-spacing:1px;direction:ltr;
+  font-variant-numeric:tabular-nums;
+}
+#landingPage .phone svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#landingPage .contact .cta1{margin-top:26px;height:54px;padding:0 32px;font-size:14.5px}
+
+/* ===== الفوتر ===== */
+#landingPage footer{
+  position:relative;z-index:1;
+  margin-top:64px;padding:44px 32px 46px;
+  border-top:1px solid rgba(213,196,174,.10);
+  background:rgba(10,7,4,.55);
+  text-align:center;
+}
+#landingPage .bd-foot-in{max-width:1220px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px}
+#landingPage .bd-foot-brand{display:flex;align-items:center;gap:11px}
+#landingPage .bd-foot-brand .mark{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+#landingPage .bd-foot-brand b{font-size:11.5px;font-weight:900;letter-spacing:2.8px;color:#D9C4A8}
+#landingPage .bd-foot-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}
+#landingPage .bd-foot-links a{font-size:11.5px;font-weight:700;color:#8B7A6B;transition:color .18s var(--ease)}
+#landingPage .bd-foot-links a:hover{color:#EBDCC8}
+#landingPage .cp{font-size:11px;color:#7A6A5C}
+#landingPage .rw{
+  max-width:780px;margin-top:6px;padding-top:20px;
+  border-top:1px solid rgba(213,196,174,.08);
+  font-size:10.5px;line-height:1.95;color:#6E5F52;
+}
+
+/* ===== حركة الظهور ===== */
+#landingPage .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+#landingPage .rv.in{opacity:1;transform:none}
+#landingPage .bd-hero-copy > *{animation:bdUp .85s var(--ease) both}
+#landingPage .bd-hero-copy > *:nth-child(1){animation-delay:.05s}
+#landingPage .bd-hero-copy > *:nth-child(2){animation-delay:.12s}
+#landingPage .bd-hero-copy > *:nth-child(3){animation-delay:.2s}
+#landingPage .bd-hero-copy > *:nth-child(4){animation-delay:.28s}
+#landingPage .bd-hero-copy > *:nth-child(5){animation-delay:.36s}
+#landingPage .bd-hero-copy > *:nth-child(6){animation-delay:.44s}
+#landingPage .bd-hero-visual{animation:bdUp .95s var(--ease) .28s both}
+@keyframes bdUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ===== استجابة الشاشات ===== */
+@media (max-width:1080px){
+  #landingPage .bd-hero-in{grid-template-columns:1fr;gap:36px;padding:44px 24px 32px;min-height:0}
+  #landingPage .bd-hero-visual{max-width:560px;width:100%;margin:0 auto}
+  #landingPage .lead{max-width:none}
+  #landingPage section{padding:66px 24px}
+  #landingPage .plans{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+  #landingPage .plan2.best{transform:none}
+  #landingPage .plan2.best:hover{transform:translateY(-5px)}
+  #landingPage .terms{grid-template-columns:1fr 1fr}
+  #landingPage .grid3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  #landingPage nav.bd-nav{height:66px}
+  #landingPage .bd-nav-in{padding:0 20px;gap:14px}
+  #landingPage .links{display:none}
+  #landingPage .brand-tx b{font-size:12.5px;letter-spacing:1.8px}
+  #landingPage .brand-tx i{font-size:7.5px;letter-spacing:2.6px}
+  #landingPage .mark{width:36px;height:36px;flex:0 0 36px;border-radius:11px}
+  #landingPage .bd-ghost{height:36px;padding:0 14px;font-size:11.5px}
+  #landingPage .bd-gold{height:36px;padding:0 15px;font-size:11.5px}
+  #landingPage .strip{grid-template-columns:1fr 1fr;gap:20px 0;padding:24px 20px}
+  #landingPage .strip > div:nth-child(3){border-inline-start:0}
+  #landingPage .contact{padding:40px 24px;border-radius:24px;margin:0 20px}
+}
+@media (max-width:640px){
+  #landingPage .bd-nav-in{padding:0 14px;gap:10px}
+  #landingPage .bd-ghost{height:34px;padding:0 12px;font-size:11px}
+  #landingPage .bd-gold{height:34px;padding:0 13px;font-size:11px}
+  #landingPage .brand-tx b{font-size:11px;letter-spacing:1.2px}
+  #landingPage .brand-tx i{font-size:6.5px;letter-spacing:2px}
+  #landingPage .mark{width:32px;height:32px;flex:0 0 32px;border-radius:9px}
+  #landingPage .brand{gap:9px}
+  #landingPage .bd-hero-in{padding:30px 18px 24px}
+  #landingPage .bd-hero h1{font-size:clamp(38px,11.6vw,50px) !important;margin-top:18px}
+  #landingPage .sub{font-size:10px;letter-spacing:6px;margin-top:12px}
+  #landingPage .lead{font-size:14px;line-height:1.95;margin-top:16px}
+  #landingPage .eyebrow{font-size:10px;letter-spacing:1.6px;padding:7px 13px}
+  #landingPage .ctas{flex-direction:column;align-items:stretch;margin-top:26px}
+  #landingPage .cta1,#landingPage .cta2{height:52px;justify-content:center;width:100%;font-size:13.5px}
+  #landingPage .trust{gap:12px 18px;margin-top:22px;font-size:10.5px}
+  #landingPage .card{padding:18px;border-radius:22px}
+  #landingPage .bd-pc-main{gap:10px}
+  #landingPage .bd-ring{width:76px;height:76px;flex:0 0 76px}
+  #landingPage .bd-ring-mid b{font-size:16px}
+  #landingPage .bd-spark{height:96px}
+  #landingPage .mini3 > div{padding:9px 8px}
+  #landingPage .mini3 b{font-size:12.5px}
+  #landingPage .mini3 span{font-size:8.5px}
+  #landingPage section{padding:52px 18px}
+  #landingPage .sh{margin-bottom:32px}
+  #landingPage .grid3,#landingPage .terms{grid-template-columns:1fr}
+  #landingPage .feat{padding:22px 20px}
+  #landingPage .term{padding:20px}
+  #landingPage .contact{padding:34px 20px;margin:0 14px}
+  #landingPage .contact .cta1{width:100%;padding:0 20px}
+  #landingPage footer{padding:34px 20px 38px;margin-top:48px}
+  #landingPage .bd-foot-links{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  #landingPage .rv{opacity:1!important;transform:none!important;transition:none!important}
+  #landingPage .bd-hero-copy > *,#landingPage .bd-hero-visual{animation:none!important}
+  #landingPage .bd-aurora i{animation:none!important}
+  #landingPage .bd-gold::after,#landingPage .cta1::after{display:none}
+}
+
+/* ===================== SUBSCRIPTION MODAL — v2 (شكل بس، نفس السلوك) ===================== */
+#subscribeModalOverlay{
+  position:fixed;inset:0;z-index:9998;
+  align-items:center;justify-content:center;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:18px 12px;
+  background:
+    radial-gradient(80% 50% at 50% -8%,rgba(150,92,52,.30),transparent 70%),
+    rgba(8,5,3,.88);
+  -webkit-backdrop-filter:blur(10px) saturate(120%);
+  backdrop-filter:blur(10px) saturate(120%);
+}
+#subscribeModalOverlay .bd-sub-panel{
+  position:relative;
+  width:540px;max-width:100%;margin:auto;
+  background:linear-gradient(172deg,#312014 0%,#241811 46%,#19110C 100%);
+  border:1px solid rgba(213,196,174,.22);
+  border-radius:26px;
+  padding:34px 30px 30px;
+  box-shadow:0 54px 120px -34px rgba(0,0,0,.92),0 0 130px -44px rgba(168,132,98,.6),inset 0 1px 0 rgba(255,255,255,.06);
+  animation:bdSubIn .34s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes bdSubIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+#subscribeModalOverlay .bd-sub-panel::before{
+  content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,215,180,.85),transparent);
+}
+#subscribeModalOverlay .bd-sub-x{
+  position:absolute;top:14px;left:14px;width:32px;height:32px;
+  display:grid;place-items:center;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(213,196,174,.16);
+  color:#C0B2A2;font-size:15px;line-height:1;cursor:pointer;
+  transition:.18s;
+}
+#subscribeModalOverlay .bd-sub-x:hover{background:rgba(213,196,174,.14);color:#F7F0E6;border-color:rgba(213,196,174,.34)}
+#subscribeModalOverlay .bd-sub-head{text-align:center;margin-bottom:22px}
+#subscribeModalOverlay .bd-sub-logo{
+  width:48px;height:48px;margin:0 auto 10px;border-radius:14px;overflow:hidden;position:relative;
+  display:grid;place-items:center;
+  background:linear-gradient(150deg,#F3E6D5,#C0A184);
+  box-shadow:0 14px 30px -12px rgba(213,196,174,.8),inset 0 1px 0 rgba(255,255,255,.55);
+}
+#subscribeModalOverlay .bd-sub-logo svg{width:22px;height:22px;fill:none;stroke:#241710;stroke-width:1.7;stroke-linejoin:round}
+#subscribeModalOverlay .bd-sub-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#subscribeModalOverlay .bd-sub-name{font-size:15px;font-weight:900;letter-spacing:3px;color:#EBDCC8}
+#subscribeModalOverlay .bd-sub-sub{font-size:11.5px;color:#9A8A7B;margin-top:5px}
+
+/* مؤشر الخطوات */
+#subscribeModalOverlay .bd-dots{display:flex;align-items:center;justify-content:center;gap:6px}
+#subscribeModalOverlay .bd-dot{
+  width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:12px;font-weight:900;transition:all .3s;
+}
+#subscribeModalOverlay .bd-line{width:34px;height:2px;border-radius:2px;transition:background .3s}
+#subscribeModalOverlay .bd-step-labels{
+  display:flex;margin:9px 0 22px;
+  font-size:10px;font-weight:700;color:#8B7A6B;
+}
+#subscribeModalOverlay .bd-step-labels span{flex:1;text-align:center}
+
+/* عناصر النماذج */
+#subscribeModalOverlay .bd-field{margin-bottom:14px}
+#subscribeModalOverlay .bd-lab{display:block;font-size:12px;font-weight:700;color:#B7A697;margin-bottom:7px}
+#subscribeModalOverlay .bd-in{
+  width:100%;min-height:46px;
+  padding:12px 15px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(213,196,174,.18);
+  border-radius:12px;
+  color:#F7F0E6;font-family:'Cairo',sans-serif;font-size:14px;
+  outline:none;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+#subscribeModalOverlay .bd-in::placeholder{color:#7E6F63}
+#subscribeModalOverlay .bd-in:focus{
+  border-color:rgba(213,196,174,.58);
+  box-shadow:0 0 0 3px rgba(213,196,174,.13);
+  background:rgba(255,255,255,.06);
+}
+#subscribeModalOverlay .bd-pass-wrap{position:relative}
+#subscribeModalOverlay .bd-pass-wrap .bd-in{padding-inline-end:44px}
+#subscribeModalOverlay .bd-eye{
+  position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);
+  background:none;border:0;color:#9A8A7B;font-size:16px;cursor:pointer;padding:4px;
+}
+#subscribeModalOverlay .bd-eye:hover{color:#EBDCC8}
+
+/* أزرار */
+#subscribeModalOverlay .bd-btn{
+  width:100%;min-height:48px;border:0;border-radius:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:900;
+  color:#150E0A;cursor:pointer;
+  background:linear-gradient(150deg,#F5E9D8,#C0A184);
+  box-shadow:0 18px 36px -18px rgba(213,196,174,.85),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .18s cubic-bezier(.22,.61,.36,1),filter .18s,box-shadow .18s;
+  padding:12px 18px;
+}
+#subscribeModalOverlay .bd-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+#subscribeModalOverlay .bd-btn:active{transform:translateY(0) scale(.995)}
+#subscribeModalOverlay .bd-btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;filter:none}
+#subscribeModalOverlay .bd-btn-ghost{
+  flex:1;min-height:48px;border-radius:13px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;
+  color:#EDE3D6;background:rgba(255,255,255,.045);
+  border:1px solid rgba(213,196,174,.20);cursor:pointer;
+  transition:.18s;padding:12px;
+}
+#subscribeModalOverlay .bd-btn-ghost:hover{background:rgba(213,196,174,.10);border-color:rgba(213,196,174,.36)}
+#subscribeModalOverlay .bd-actions{display:flex;gap:10px;margin-top:4px}
+#subscribeModalOverlay .bd-actions .bd-btn{flex:2;width:auto}
+
+/* اختيار الباقة */
+#subscribeModalOverlay .bd-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#subscribeModalOverlay .bd-plan{
+  position:relative;cursor:pointer;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:13px;padding:13px 6px;text-align:center;
+  background:#2a1b12;transition:all .15s;
+}
+#subscribeModalOverlay .bd-plan:hover{background:#332116}
+#subscribeModalOverlay .bd-plan .pname{font-size:12px;font-weight:800;color:#F7F0E6}
+#subscribeModalOverlay .bd-plan .pprice{margin-top:5px;font-size:16px;font-weight:900;color:#EBDCC8}
+#subscribeModalOverlay .bd-plan .ptag{
+  position:absolute;top:-8px;inset-inline-end:6px;
+  font-size:8px;font-weight:900;background:linear-gradient(150deg,#F3E6D5,#C0A184);
+  color:#150E0A;padding:2px 7px;border-radius:999px;
+}
+#subscribeModalOverlay .bd-plan-note{font-size:11px;color:#9A8A7B;margin-top:9px;line-height:1.7}
+
+/* صناديق */
+#subscribeModalOverlay .bd-box{
+  background:rgba(213,196,174,.055);
+  border:1px solid rgba(213,196,174,.16);
+  border-radius:14px;padding:14px;margin-bottom:18px;
+}
+#subscribeModalOverlay .bd-box-t{font-size:12px;font-weight:800;color:#EBDCC8;margin-bottom:5px}
+#subscribeModalOverlay .bd-box-s{font-size:11px;line-height:1.75;color:#A99A8C}
+#subscribeModalOverlay .bd-paybox{
+  background:linear-gradient(160deg,rgba(213,196,174,.10),rgba(18,12,8,.55));
+  border:1px solid rgba(213,196,174,.24);
+  border-radius:16px;padding:18px;margin-bottom:16px;
+}
+#subscribeModalOverlay .bd-payhead{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+#subscribeModalOverlay .bd-coinic{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  display:grid;place-items:center;font-size:18px;font-weight:900;color:#150E0A;
+  background:linear-gradient(150deg,#F3E6D5,#C0A184);
+  box-shadow:0 10px 22px -12px rgba(213,196,174,.9);
+}
+#subscribeModalOverlay .bd-paytitle{font-size:13.5px;font-weight:900;color:#F3EADF}
+#subscribeModalOverlay .bd-paysub{font-size:11px;color:#A99A8C;margin-top:3px}
+#subscribeModalOverlay .bd-paysub strong{color:#EBDCC8;font-size:12.5px}
+#subscribeModalOverlay .bd-addr{
+  display:flex;align-items:center;gap:8px;
+  background:#0A0705;border:1px solid rgba(213,196,174,.26);
+  border-radius:11px;padding:11px 13px;
+}
+#subscribeModalOverlay #walletAddressText{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px;line-height:1.5;color:#EBDCC8;
+  word-break:break-all;flex:1;letter-spacing:.4px;direction:ltr;text-align:left;
+}
+#subscribeModalOverlay .bd-copy{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(213,196,174,.14);border:1px solid rgba(213,196,174,.30);
+  border-radius:9px;color:#EBDCC8;cursor:pointer;
+  padding:7px 11px;font-size:11.5px;font-weight:800;font-family:'Cairo',sans-serif;
+  transition:.18s;
+}
+#subscribeModalOverlay .bd-copy:hover{background:rgba(213,196,174,.24)}
+#subscribeModalOverlay #walletCopyMsg{font-size:11px;color:#6FD3A4;margin-top:5px;text-align:center}
+#subscribeModalOverlay #walletQrBox{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:7px}
+#subscribeModalOverlay #walletQrCard{background:#fff;padding:10px;border-radius:14px;line-height:0;box-shadow:0 10px 26px -10px rgba(0,0,0,.8)}
+#subscribeModalOverlay .bd-qrhint{font-size:10.5px;color:#8B7A6B;line-height:1.6}
+#subscribeModalOverlay .bd-warn{
+  background:rgba(224,169,109,.10);border:1px solid rgba(224,169,109,.28);
+  border-radius:11px;padding:10px 12px;
+  font-size:11px;line-height:1.75;color:#E0A96D;
+}
+#subscribeModalOverlay .bd-amount{
+  font-size:24px;font-weight:900;letter-spacing:.3px;color:#F5E9D8;
+  direction:ltr;text-align:right;margin-top:3px;
+  font-variant-numeric:tabular-nums;
+}
+#subscribeModalOverlay .bd-rate{font-size:10.5px;color:#8B7A6B;margin-top:5px;line-height:1.7}
+#subscribeModalOverlay .bd-hint{font-size:11px;color:#A99A8C;line-height:1.75;margin-bottom:14px}
+#subscribeModalOverlay .bd-tx{
+  width:100%;padding:12px 14px;
+  background:#0A0705;border:1px solid rgba(213,196,174,.24);border-radius:11px;
+  color:#F7F0E6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px;outline:none;letter-spacing:.3px;transition:border-color .2s,box-shadow .2s;
+}
+#subscribeModalOverlay .bd-tx:focus{border-color:rgba(213,196,174,.55);box-shadow:0 0 0 3px rgba(213,196,174,.12)}
+#subscribeModalOverlay .bd-err{
+  display:none;color:#F08C8C;
+  background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.24);
+  border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.7;margin-bottom:14px;
+}
+#subscribeModalOverlay .bd-safe{text-align:center;margin-top:10px;font-size:11px;color:#8B7A6B}
+#subscribeModalOverlay .bd-success{text-align:center;padding:8px 0 4px}
+#subscribeModalOverlay .bd-check{
+  width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
+  display:grid;place-items:center;font-size:34px;color:#8FE0BC;
+  background:radial-gradient(circle,rgba(65,192,138,.18),rgba(65,192,138,.04));
+  border:1px solid rgba(65,192,138,.35);
+  box-shadow:0 0 60px -10px rgba(65,192,138,.45);
+  animation:bdPop .45s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes bdPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+#subscribeModalOverlay .bd-success h3{font-size:19px !important;font-weight:900;color:#8FE0BC;margin-bottom:8px}
+#subscribeModalOverlay .bd-success p{font-size:13px;line-height:1.9;color:#A99A8C;margin-bottom:20px}
+@media (max-width:640px){
+  #subscribeModalOverlay{padding:12px 10px}
+  #subscribeModalOverlay .bd-sub-panel{padding:26px 18px 22px;border-radius:22px}
+  #subscribeModalOverlay .bd-sub-name{font-size:13.5px;letter-spacing:2.2px}
+  #subscribeModalOverlay .bd-line{width:22px}
+  #subscribeModalOverlay .bd-dot{width:27px;height:27px;font-size:11px}
+  #subscribeModalOverlay .bd-step-labels{font-size:9px}
+  #subscribeModalOverlay .bd-paybox,#subscribeModalOverlay .bd-box{padding:14px}
+  #subscribeModalOverlay .bd-amount{font-size:21px}
+  #subscribeModalOverlay .bd-actions{gap:8px}
+  #subscribeModalOverlay .bd-btn-ghost{font-size:12px;padding:10px}
+}
+
+/* مسافة تحت النافبار الثابت عند القفز بين الأقسام */
+#landingPage section,#landingPage #bdHero{scroll-margin-top:92px}
+@media (max-width:900px){#landingPage section,#landingPage #bdHero{scroll-margin-top:78px}}
+</style>
+<style id="bd-landing-v3">
+/* ===================== BLACK DIAMOND · LANDING v3 — نسخة الماس ===================== */
+/* كل حاجة محصورة في #landingPage و #subscribeModalOverlay — مفيش لمس للوحة المدير ولا بوابة العميل */
+
+#landingPage{
+  --ink:#07090C; --ink2:#0B0E13; --ink3:#11151C; --ink4:#171E28;
+  --pearl:#F2F7FC; --ice:#CFE3F2; --ice2:#9FC4DE; --ice3:#6F92AE;
+  --gold:#D4AF6A; --gold2:#EBD3A4; --gold3:#B8913F;
+  --line:rgba(159,196,222,.13); --line2:rgba(159,196,222,.24); --line3:rgba(207,227,242,.42);
+  --txt:#E9F1F9; --mut:#A6BACB; --mut2:#788C9E;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  background:
+    radial-gradient(1150px 640px at 84% -14%, rgba(159,196,222,.17), transparent 62%),
+    radial-gradient(880px 520px at 2% 0%, rgba(207,227,242,.07), transparent 60%),
+    radial-gradient(1200px 720px at 50% 112%, rgba(52,86,120,.20), transparent 68%),
+    linear-gradient(180deg,#07090C 0%,#0B0E13 44%,#07090C 100%);
+  color:var(--txt);
+}
+
+/* شبكة facets خفيفة بدل شبكة المربعات */
+#landingPage::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(60deg, rgba(207,227,242,.05) 0 1px, transparent 1px 132px),
+    repeating-linear-gradient(-60deg, rgba(207,227,242,.038) 0 1px, transparent 1px 132px),
+    repeating-linear-gradient(0deg, rgba(207,227,242,.02) 0 1px, transparent 1px 132px);
+  -webkit-mask-image:radial-gradient(ellipse 94% 62% at 50% 0%,#000 8%,transparent 72%);
+  mask-image:radial-gradient(ellipse 94% 62% at 50% 0%,#000 8%,transparent 72%);
+}
+#landingPage .bd-aurora i:nth-child(1){background:radial-gradient(circle,rgba(159,196,222,.30),transparent 68%)}
+#landingPage .bd-aurora i:nth-child(2){background:radial-gradient(circle,rgba(207,227,242,.14),transparent 68%)}
+
+/* ===================== NAV ===================== */
+#landingPage nav.bd-nav{
+  background:linear-gradient(180deg,rgba(11,14,19,.78),rgba(11,14,19,.42));
+  border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  backdrop-filter:blur(22px) saturate(150%);
+}
+#landingPage nav.bd-nav.scrolled{
+  background:rgba(7,9,12,.88);
+  border-bottom-color:rgba(159,196,222,.20);
+  box-shadow:0 18px 40px -30px rgba(0,0,0,.9);
+}
+#landingPage .mark{
+  background:linear-gradient(150deg,#F7FBFF,#BFD8EA 52%,#8FB2CC);
+  box-shadow:0 10px 26px -10px rgba(159,196,222,.6),inset 0 1px 0 rgba(255,255,255,.7);
+}
+#landingPage .mark svg{stroke:#0B0E13}
+#landingPage .brand-tx b{color:#F2F7FC}
+#landingPage .brand-tx i{color:var(--ice3)}
+#landingPage .links a{color:var(--mut)}
+#landingPage .links a:hover{color:var(--pearl);background:rgba(207,227,242,.07)}
+#landingPage .bd-ghost{
+  color:var(--pearl);
+  border:1px solid var(--line2);
+  background:rgba(207,227,242,.045);
+}
+#landingPage .bd-ghost:hover{border-color:var(--line3);background:rgba(207,227,242,.09)}
+#landingPage .bd-gold{
+  color:#0A0C10;
+  background:linear-gradient(150deg,#F0DEB4,#D4AF6A 58%,#BE9450);
+  box-shadow:0 12px 28px -12px rgba(212,175,106,.75),inset 0 1px 0 rgba(255,255,255,.55);
+}
+#landingPage .bd-gold:hover{box-shadow:0 16px 34px -12px rgba(212,175,106,.85),inset 0 1px 0 rgba(255,255,255,.65)}
+#landingPage .bd-gold::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent)}
+
+/* ===================== HERO ===================== */
+#landingPage .bd-hero-in{min-height:min(660px,calc(100vh - 76px))}
+#landingPage .eyebrow{
+  color:#DCEBF7;
+  background:linear-gradient(160deg,rgba(207,227,242,.16),rgba(207,227,242,.04));
+  border:1px solid rgba(207,227,242,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 30px -22px rgba(159,196,222,.9);
+}
+#landingPage .eyebrow i{background:var(--ice);animation:bdPulse 2.8s ease-out infinite}
+@keyframes bdPulse{0%{box-shadow:0 0 0 0 rgba(207,227,242,.55)}70%{box-shadow:0 0 0 9px rgba(207,227,242,0)}100%{box-shadow:0 0 0 0 rgba(207,227,242,0)}}
+#landingPage .bd-hero h1{
+  font-size:clamp(42px,7vw,104px) !important;
+  font-weight:900;line-height:1;letter-spacing:-.035em;
+  background:linear-gradient(172deg,#FFFFFF 4%,#E6F1FA 34%,#AFCEE4 66%,#7FA3BF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 18px 46px rgba(159,196,222,.20));
+}
+#landingPage .sub{color:var(--ice2);letter-spacing:11px;font-weight:800;opacity:.95}
+#landingPage .lead{color:var(--mut)}
+#landingPage .cta1{
+  color:#0A0C10;
+  background:linear-gradient(150deg,#F2E1B8,#D4AF6A 56%,#BC9250);
+  box-shadow:0 22px 46px -18px rgba(212,175,106,.7),inset 0 1px 0 rgba(255,255,255,.6);
+}
+#landingPage .cta1:hover{box-shadow:0 28px 58px -18px rgba(212,175,106,.8),inset 0 1px 0 rgba(255,255,255,.7)}
+#landingPage .cta1::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent)}
+#landingPage .cta2{
+  color:var(--pearl);
+  border:1px solid var(--line2);
+  background:linear-gradient(160deg,rgba(207,227,242,.10),rgba(207,227,242,.02));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+#landingPage .cta2:hover{border-color:var(--line3);background:rgba(207,227,242,.10)}
+#landingPage .trust span{color:var(--mut2)}
+#landingPage .trust svg{stroke:var(--ice2)}
+
+/* الماسة الخلفية */
+#landingPage .bd-hero-visual::before{
+  background:radial-gradient(closest-side,rgba(159,196,222,.26),transparent 72%);
+  filter:blur(22px);
+}
+#landingPage .bd-gemwrap{
+  position:absolute;inset:-14% -12% -10% -12%;z-index:0;pointer-events:none;
+  display:grid;place-items:center;opacity:.8;
+  -webkit-mask-image:radial-gradient(closest-side,#000 42%,transparent 84%);
+  mask-image:radial-gradient(closest-side,#000 42%,transparent 84%);
+}
+#landingPage .bd-gem{
+  width:min(540px,108%);height:auto;
+  animation:bdGemFloat 13s ease-in-out infinite;
+}
+@keyframes bdGemFloat{0%,100%{transform:translateY(-8px) scale(1)}50%{transform:translateY(10px) scale(1.025)}}
+#landingPage .bd-gemwrap::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(104deg,transparent 40%,rgba(242,247,252,.22) 50%,transparent 60%);
+  clip-path:polygon(50% 6%,86% 34%,50% 88%,14% 34%);
+  animation:bdGemShine 9s ease-in-out infinite;
+  mix-blend-mode:screen;
+}
+@keyframes bdGemShine{0%,64%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+
+/* كارت الأداء — زجاج بحواف ماس */
+#landingPage .bd-hero-visual{filter:drop-shadow(0 44px 70px rgba(0,0,0,.65))}
+#landingPage .card{
+  background:
+    linear-gradient(180deg,rgba(7,9,12,.55),transparent 22%),
+    linear-gradient(168deg,rgba(28,38,50,.62) 0%,rgba(15,20,27,.72) 44%,rgba(8,11,15,.82) 100%),
+    radial-gradient(120% 70% at 84% -14%,rgba(207,227,242,.14),transparent 62%);
+  border:1px solid rgba(207,227,242,.24);
+  border-radius:24px;
+  clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(207,227,242,.06);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+}
+#landingPage .card::before{
+  content:"";position:absolute;top:0;left:8%;right:8%;height:1px;z-index:3;
+  background:linear-gradient(90deg,transparent,rgba(242,247,252,.85),transparent);
+}
+#landingPage .card::after{
+  content:"";position:absolute;top:0;bottom:0;width:42%;pointer-events:none;z-index:1;
+  background:linear-gradient(100deg,transparent,rgba(207,227,242,.10),transparent);
+  transform:translateX(-160%);
+  animation:bdCardSheen 8.5s var(--ease) 1.2s infinite;
+  mix-blend-mode:screen;
+}
+@keyframes bdCardSheen{0%,72%{transform:translateX(-160%)}100%{transform:translateX(300%)}}
+#landingPage .chead{border-bottom:1px solid rgba(207,227,242,.16)}
+#landingPage .chead b{color:var(--pearl)}
+#landingPage .live{color:#7FE3BC;background:rgba(65,192,138,.10);border:1px solid rgba(65,192,138,.28)}
+#landingPage .bd-pc-lbl{color:var(--mut2)}
+#landingPage .big{background:linear-gradient(178deg,#FFFFFF,#CFE3F2 62%,#9FC4DE);-webkit-background-clip:text;background-clip:text;color:transparent}
+#landingPage .big small{color:var(--ice3);-webkit-text-fill-color:var(--ice3)}
+#landingPage .delta{color:#6FD8B0}
+#landingPage .bd-ring .trk{stroke:rgba(207,227,242,.12)}
+#landingPage .bd-ring .bar{filter:drop-shadow(0 0 8px rgba(159,196,222,.65))}
+#landingPage .bd-ring-mid b{background:linear-gradient(160deg,#FFFFFF,#BFD8EA);-webkit-background-clip:text;background-clip:text;color:transparent}
+#landingPage .bd-ring-mid span{color:var(--ice3)}
+#landingPage .mini3 > div{
+  background:linear-gradient(165deg,rgba(207,227,242,.09),rgba(207,227,242,.03));
+  border:1px solid rgba(207,227,242,.16);
+  border-radius:13px;
+}
+#landingPage .mini3 > div:hover{border-color:rgba(207,227,242,.32);background:rgba(207,227,242,.10)}
+#landingPage .mini3 span{color:var(--mut2)}
+#landingPage .mini3 b{color:var(--pearl)}
+#landingPage .bd-note{
+  border:1px dashed rgba(207,227,242,.30);
+  color:var(--mut2);
+  background:rgba(7,9,12,.28);
+}
+
+/* شريط الأرقام */
+#landingPage .strip{
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(180deg,rgba(207,227,242,.075),rgba(207,227,242,.018));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  margin:6px auto 0;
+  padding:24px 26px 26px;
+}
+#landingPage .strip > div{border-inline-start:1px solid rgba(207,227,242,.14)}
+#landingPage .strip b{background:linear-gradient(178deg,#FFFFFF,#CFE3F2 58%,#9FC4DE);-webkit-background-clip:text;background-clip:text;color:transparent}
+#landingPage .strip span{color:var(--mut2)}
+
+/* ===================== عناوين الأقسام ===================== */
+#landingPage section{padding:92px 32px}
+#landingPage .sh{margin-bottom:46px}
+#landingPage .sh .k{color:var(--ice2);letter-spacing:3.4px}
+#landingPage .sh .k::before,#landingPage .sh .k::after{
+  content:"◆";width:auto;height:auto;background:none;
+  font-size:7px;line-height:1;color:var(--ice3);opacity:.9;
+}
+#landingPage .sh h2{
+  font-size:clamp(26px,3.4vw,42px) !important;
+  background:linear-gradient(176deg,#FFFFFF 6%,#E4EFF8 46%,#A9C8DF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.6px;
+}
+#landingPage .sh p{color:var(--mut)}
+
+/* ===================== إزاي بيشتغل ===================== */
+#landingPage .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+#landingPage .step{
+  position:relative;overflow:hidden;
+  padding:28px 24px 26px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:linear-gradient(168deg,rgba(207,227,242,.075),rgba(11,14,19,.72));
+  transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease);
+}
+#landingPage .step::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(207,227,242,.45),transparent);
+  opacity:.7;
+}
+#landingPage .step:hover{
+  transform:translateY(-4px);
+  border-color:rgba(207,227,242,.30);
+  box-shadow:0 28px 60px -30px rgba(0,0,0,.9),0 0 60px -34px rgba(159,196,222,.9);
+}
+#landingPage .step .snum{
+  display:inline-grid;place-items:center;
+  width:44px;height:44px;
+  font-size:12.5px;font-weight:900;letter-spacing:1px;color:var(--ink);
+  background:linear-gradient(150deg,#F7FBFF,#CFE3F2 60%,#9FC4DE);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  margin-bottom:16px;
+}
+#landingPage .step h3{font-size:15.5px;font-weight:800;color:var(--pearl);letter-spacing:-.1px;line-height:1.5}
+#landingPage .step p{margin-top:9px;font-size:12.5px;line-height:1.9;color:var(--mut)}
+
+/* ===================== المميزات ===================== */
+#landingPage .feat{
+  background:linear-gradient(168deg,rgba(207,227,242,.08),rgba(11,14,19,.66));
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+#landingPage .feat::before{background:radial-gradient(90% 60% at 78% 0%,rgba(207,227,242,.16),transparent 62%)}
+#landingPage .feat:hover{border-color:rgba(207,227,242,.32);box-shadow:0 26px 54px -26px rgba(0,0,0,.9),0 0 70px -40px rgba(159,196,222,.9)}
+#landingPage .feat .ic{
+  background:linear-gradient(160deg,rgba(207,227,242,.18),rgba(159,196,222,.05));
+  border:1px solid rgba(207,227,242,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px -16px rgba(159,196,222,.9);
+}
+#landingPage .feat .ic svg{stroke:var(--ice)}
+#landingPage .feat b{color:var(--pearl)}
+#landingPage .feat p{color:var(--mut)}
+
+/* ===================== النتائج ===================== */
+#landingPage .bdres-item{
+  border:1px solid rgba(207,227,242,.16);
+  background:linear-gradient(165deg,rgba(207,227,242,.10),rgba(11,14,19,.85));
+}
+#landingPage .bdres-item:hover{border-color:rgba(207,227,242,.34);box-shadow:0 26px 60px -22px rgba(0,0,0,.9),0 0 60px -34px rgba(159,196,222,.8)}
+#landingPage .bdres-cap{color:var(--mut);border-top:1px solid rgba(207,227,242,.12)}
+
+/* ===================== الأسعار ===================== */
+#landingPage .plan2{
+  background:linear-gradient(172deg,rgba(207,227,242,.09),rgba(11,14,19,.88));
+  border:1px solid var(--line);
+  border-radius:22px;
+}
+#landingPage .plan2:hover{border-color:rgba(207,227,242,.30);box-shadow:0 30px 64px -28px rgba(0,0,0,.92)}
+#landingPage .plan2.best{
+  background:
+    linear-gradient(172deg,rgba(212,175,106,.16),rgba(23,30,40,.88) 46%,rgba(11,14,19,.95)),
+    radial-gradient(100% 60% at 50% 0%,rgba(212,175,106,.18),transparent 64%);
+  border-color:rgba(212,175,106,.52);
+  box-shadow:0 36px 84px -26px rgba(0,0,0,.92),0 0 90px -40px rgba(212,175,106,.6);
+}
+#landingPage .plan2 .badge{
+  color:#0A0C10;
+  background:linear-gradient(150deg,#F2E1B8,#D4AF6A);
+  box-shadow:0 10px 24px -10px rgba(212,175,106,.95);
+}
+#landingPage .plan2 .tag{
+  color:var(--ice);
+  background:rgba(207,227,242,.08);
+  border:1px solid rgba(207,227,242,.20);
+}
+#landingPage .plan2.best .tag{color:var(--gold2);background:rgba(212,175,106,.12);border-color:rgba(212,175,106,.34)}
+#landingPage .plan2 .amt{
+  background:linear-gradient(180deg,#F7E7C2,#D4AF6A 70%,#B8913F);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#landingPage .plan2 .amt small{color:var(--mut2);-webkit-text-fill-color:var(--mut2)}
+#landingPage .plan2 .save{color:var(--ice2)}
+#landingPage .plan2 .save.mut{color:var(--mut2)}
+#landingPage .plan2 .plist{border-top:1px solid rgba(207,227,242,.13)}
+#landingPage .plan2 .plist span{color:var(--mut)}
+#landingPage .plan2 .plist svg{stroke:var(--ice2)}
+#landingPage .plan2 .go{
+  border:1px solid rgba(207,227,242,.24);
+  background:rgba(207,227,242,.05);
+  color:var(--pearl);
+}
+#landingPage .plan2 .go:hover{background:rgba(207,227,242,.11);border-color:rgba(207,227,242,.42)}
+#landingPage .plan2.best .go{
+  border:0;color:#0A0C10;
+  background:linear-gradient(150deg,#F2E1B8,#D4AF6A 56%,#BC9250);
+  box-shadow:0 18px 38px -16px rgba(212,175,106,.9),inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+/* ===================== الشروط ===================== */
+#landingPage .term{
+  background:linear-gradient(168deg,rgba(207,227,242,.07),rgba(11,14,19,.66));
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+#landingPage .term::before{background:radial-gradient(90% 60% at 82% 0%,rgba(207,227,242,.14),transparent 60%)}
+#landingPage .term:hover{border-color:rgba(207,227,242,.30);box-shadow:0 24px 50px -26px rgba(0,0,0,.9)}
+#landingPage .term .n{
+  color:var(--ice);
+  background:rgba(207,227,242,.09);
+  border:1px solid rgba(207,227,242,.20);
+}
+#landingPage .term b{color:var(--pearl)}
+#landingPage .term p{color:var(--mut)}
+
+/* ===================== الأسئلة الشائعة ===================== */
+#landingPage .faq details{
+  background:linear-gradient(168deg,rgba(207,227,242,.07),rgba(11,14,19,.66));
+  border:1px solid var(--line);
+  border-radius:15px;
+}
+#landingPage .faq details[open]{
+  border-color:rgba(207,227,242,.30);
+  background:linear-gradient(168deg,rgba(207,227,242,.12),rgba(11,14,19,.80));
+}
+#landingPage .faq summary{color:var(--pearl)}
+#landingPage .faq summary .pm{
+  color:var(--ice);
+  border:1px solid rgba(207,227,242,.24);
+  background:rgba(207,227,242,.07);
+}
+#landingPage .faq details[open] summary .pm{background:rgba(207,227,242,.18);border-color:rgba(207,227,242,.42)}
+#landingPage .faq details p{color:var(--mut)}
+
+/* ===================== التواصل ===================== */
+#landingPage .contact{
+  background:
+    repeating-linear-gradient(60deg,rgba(207,227,242,.055) 0 1px,transparent 1px 96px),
+    repeating-linear-gradient(-60deg,rgba(207,227,242,.04) 0 1px,transparent 1px 96px),
+    radial-gradient(90% 70% at 50% -18%,rgba(207,227,242,.12),transparent 66%),
+    linear-gradient(165deg,rgba(23,30,40,.94),rgba(7,9,12,.97));
+  border:1px solid rgba(207,227,242,.20);
+  border-radius:26px;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 70px -60px rgba(159,196,222,.55);
+}
+#landingPage .contact::before{background:radial-gradient(80% 62% at 50% -14%,rgba(159,196,222,.14),transparent 66%)}
+#landingPage .contact h2{
+  background:linear-gradient(176deg,#FFFFFF,#E4EFF8 54%,#A9C8DF);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#landingPage .contact p{color:var(--mut)}
+#landingPage .phone{color:var(--pearl)}
+#landingPage .phone svg{stroke:var(--ice2)}
+
+/* ===================== الفوتر ===================== */
+#landingPage footer{
+  border-top:1px solid var(--line);
+  background:rgba(7,9,12,.62);
+}
+#landingPage .bd-foot-brand b{color:var(--ice2)}
+#landingPage .bd-foot-links a{color:var(--mut2)}
+#landingPage .bd-foot-links a:hover{color:var(--ice)}
+#landingPage .cp{color:var(--mut2)}
+#landingPage .rw{color:#63768A;border-top:1px solid rgba(207,227,242,.08)}
+
+/* قسم آراء العملاء (بيتحقن من الجافاسكريبت) */
+#landingPage #reviews > .sh,#landingPage #reviewsGrid{max-width:1220px;margin-inline:auto}
+
+/* ===================== حركة الظهور ===================== */
+#landingPage .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+#landingPage .rv.in{opacity:1;transform:none}
+
+/* ===================== استجابة ===================== */
+@media (max-width:1080px){
+  #landingPage .steps{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  #landingPage .bd-gemwrap{inset:-10% -20% -6% -20%}
+}
+@media (max-width:900px){
+  #landingPage section{padding:70px 22px}
+  #landingPage .strip{margin:6px 20px 0}
+}
+@media (max-width:640px){
+  #landingPage .bd-hero h1{font-size:clamp(38px,11.6vw,54px) !important}
+  #landingPage .sub{font-size:10px;letter-spacing:6px}
+  #landingPage .bd-hero-visual{filter:drop-shadow(0 30px 50px rgba(0,0,0,.7))}
+  #landingPage .card{border-radius:20px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+  #landingPage section{padding:56px 18px}
+  #landingPage .step{padding:24px 20px}
+  #landingPage .strip{padding:20px 16px 22px;border-radius:16px;margin:6px 14px 0}
+  #landingPage .strip > div:nth-child(3){border-inline-start:0}
+  #landingPage .contact{margin:0 14px;padding:34px 20px;border-radius:22px}
+  #landingPage footer{padding:34px 20px 38px;margin-top:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  #landingPage .rv{opacity:1!important;transform:none!important;transition:none!important}
+  #landingPage .bd-gem,#landingPage .bd-gemwrap::after,#landingPage .card::after,
+  #landingPage .bd-gold::after,#landingPage .cta1::after,#landingPage .eyebrow i{animation:none!important}
+}
+
+/* ===================== لمسات ماس على الكروت ===================== */
+#landingPage .feat,#landingPage .step,#landingPage .term{position:relative;overflow:hidden}
+#landingPage .feat::after,#landingPage .term::after,#landingPage .step::after{
+  content:"";position:absolute;top:0;left:0;width:96px;height:96px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(207,227,242,.20),rgba(207,227,242,0) 66%);
+  clip-path:polygon(0 0,100% 0,0 100%);
+  opacity:.75;transition:opacity .28s var(--ease);
+}
+#landingPage .feat:hover::after,#landingPage .term:hover::after,#landingPage .step:hover::after{opacity:1}
+#landingPage .plan2{position:relative;overflow:visible}
+#landingPage .plan2::after{
+  content:"";position:absolute;top:0;left:0;width:130px;height:130px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(207,227,242,.13),transparent 62%);
+  clip-path:polygon(0 0,100% 0,0 100%);
+}
+#landingPage .plan2.best::after{background:linear-gradient(135deg,rgba(212,175,106,.22),transparent 62%)}
+
+/* ===================== مودال الاشتراك — نفس السلوك، ألوان ماس ===================== */
+#subscribeModalOverlay{
+  background:
+    radial-gradient(80% 50% at 50% -8%,rgba(159,196,222,.20),transparent 70%),
+    rgba(4,6,9,.90);
+}
+#subscribeModalOverlay .bd-sub-panel{
+  background:linear-gradient(172deg,#1A222D 0%,#11151C 46%,#0A0D12 100%);
+  border:1px solid rgba(207,227,242,.20);
+  box-shadow:0 54px 120px -34px rgba(0,0,0,.95),0 0 130px -50px rgba(159,196,222,.55),inset 0 1px 0 rgba(255,255,255,.07);
+}
+#subscribeModalOverlay .bd-sub-panel::before{background:linear-gradient(90deg,transparent,rgba(207,227,242,.85),transparent)}
+#subscribeModalOverlay .bd-sub-x{background:rgba(207,227,242,.06);border:1px solid rgba(207,227,242,.16);color:var(--mut)}
+#subscribeModalOverlay .bd-sub-x:hover{background:rgba(207,227,242,.14);color:var(--pearl);border-color:rgba(207,227,242,.34)}
+#subscribeModalOverlay .bd-sub-logo{
+  background:linear-gradient(150deg,#F7FBFF,#BFD8EA 52%,#8FB2CC);
+  box-shadow:0 14px 30px -12px rgba(159,196,222,.85),inset 0 1px 0 rgba(255,255,255,.65);
+}
+#subscribeModalOverlay .bd-sub-logo svg{stroke:#0B0E13}
+#subscribeModalOverlay .bd-sub-name{color:var(--ice)}
+#subscribeModalOverlay .bd-sub-sub{color:var(--mut2)}
+#subscribeModalOverlay .bd-lab{color:var(--mut)}
+#subscribeModalOverlay .bd-in{
+  background:rgba(207,227,242,.05);
+  border:1px solid rgba(207,227,242,.18);
+  color:var(--pearl);
+}
+#subscribeModalOverlay .bd-in::placeholder{color:#6C7F92}
+#subscribeModalOverlay .bd-in:focus{border-color:rgba(207,227,242,.58);box-shadow:0 0 0 3px rgba(207,227,242,.12);background:rgba(207,227,242,.08)}
+#subscribeModalOverlay .bd-eye{color:var(--mut2)}
+#subscribeModalOverlay .bd-eye:hover{color:var(--ice)}
+#subscribeModalOverlay .bd-btn{
+  color:#0A0C10;
+  background:linear-gradient(150deg,#F2E1B8,#D4AF6A 56%,#BC9250);
+  box-shadow:0 18px 36px -18px rgba(212,175,106,.9),inset 0 1px 0 rgba(255,255,255,.55);
+}
+#subscribeModalOverlay .bd-btn-ghost{
+  color:var(--pearl);
+  background:rgba(207,227,242,.05);
+  border:1px solid rgba(207,227,242,.20);
+}
+#subscribeModalOverlay .bd-btn-ghost:hover{background:rgba(207,227,242,.11);border-color:rgba(207,227,242,.36)}
+#subscribeModalOverlay .bd-plan{border:1px solid rgba(207,227,242,.16);background:rgba(255,255,255,.035)}
+#subscribeModalOverlay .bd-plan:hover{background:rgba(207,227,242,.08)}
+#subscribeModalOverlay .bd-plan .pname{color:var(--pearl)}
+#subscribeModalOverlay .bd-plan .pprice{color:var(--gold2)}
+#subscribeModalOverlay .bd-plan .ptag{color:#0A0C10;background:linear-gradient(150deg,#F2E1B8,#D4AF6A)}
+#subscribeModalOverlay .bd-plan-note{color:var(--mut2)}
+#subscribeModalOverlay .bd-box{background:rgba(207,227,242,.055);border:1px solid rgba(207,227,242,.16)}
+#subscribeModalOverlay .bd-box-t{color:var(--ice)}
+#subscribeModalOverlay .bd-box-s{color:var(--mut)}
+#subscribeModalOverlay .bd-paybox{
+  background:linear-gradient(160deg,rgba(207,227,242,.10),rgba(10,13,18,.60));
+  border:1px solid rgba(207,227,242,.22);
+}
+#subscribeModalOverlay .bd-coinic{
+  color:#0A0C10;
+  background:linear-gradient(150deg,#F7FBFF,#CFE3F2 60%,#9FC4DE);
+  box-shadow:0 10px 22px -12px rgba(159,196,222,.9);
+}
+#subscribeModalOverlay .bd-paytitle{color:var(--pearl)}
+#subscribeModalOverlay .bd-paysub,#subscribeModalOverlay .bd-rate{color:var(--mut2)}
+#subscribeModalOverlay .bd-addr{background:rgba(207,227,242,.06);border:1px solid rgba(207,227,242,.18)}
+#subscribeModalOverlay .bd-copy{color:var(--ice)}
+#subscribeModalOverlay .bd-tx{background:rgba(207,227,242,.05);border:1px solid rgba(207,227,242,.18);color:var(--pearl)}
+#subscribeModalOverlay .bd-amount{
+  background:linear-gradient(178deg,#FFFFFF,#CFE3F2 62%,#9FC4DE);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#subscribeModalOverlay .bd-warn{color:#F0C07A;background:rgba(212,175,106,.10);border:1px solid rgba(212,175,106,.28)}
+#subscribeModalOverlay .bd-hint,#subscribeModalOverlay .bd-safe,#subscribeModalOverlay .bd-qrhint{color:var(--mut2)}
+#subscribeModalOverlay .bd-check{background:linear-gradient(150deg,#7FE3BC,#41C08A);color:#06110C}
+
+</style>
+<style id="bd-view-accounts">
+/* ===================== حسابات للمشاهدة — ثيم الماس ===================== */
+#landingPage .bdva-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:1220px;margin:0 auto}
+#landingPage .bdva-card{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:14px;
+  padding:24px 22px 20px;border-radius:20px;
+  border:1px solid rgba(207,227,242,.18);
+  background:linear-gradient(168deg,rgba(207,227,242,.09),rgba(11,14,19,.86));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease);
+}
+#landingPage .bdva-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;opacity:.7;
+  background:linear-gradient(90deg,transparent,rgba(207,227,242,.5),transparent);
+}
+#landingPage .bdva-card::after{
+  content:"";position:absolute;top:0;left:0;width:110px;height:110px;pointer-events:none;opacity:.7;
+  background:linear-gradient(135deg,rgba(207,227,242,.16),transparent 64%);
+  clip-path:polygon(0 0,100% 0,0 100%);
+}
+#landingPage .bdva-card:hover{transform:translateY(-4px);border-color:rgba(207,227,242,.34);box-shadow:0 28px 60px -30px rgba(0,0,0,.9),0 0 60px -34px rgba(159,196,222,.9)}
+#landingPage .bdva-img{border-radius:14px;overflow:hidden;border:1px solid rgba(207,227,242,.14)}
+#landingPage .bdva-img img{display:block;width:100%;height:130px;object-fit:cover}
+#landingPage .bdva-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1}
+#landingPage .bdva-name{font-size:15.5px;font-weight:800;color:var(--pearl);line-height:1.5}
+#landingPage .bdva-srv{font-size:11.5px;color:var(--mut2);margin-top:4px;font-weight:600;direction:ltr;unicode-bidi:embed;text-align:right}
+#landingPage .bdva-tag{font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:var(--ice2);background:rgba(207,227,242,.08);border:1px solid rgba(207,227,242,.2);border-radius:99px;padding:4px 9px;white-space:nowrap}
+#landingPage .bdva-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#landingPage .bdva-stat{background:rgba(207,227,242,.05);border:1px solid rgba(207,227,242,.13);border-radius:12px;padding:10px 12px}
+#landingPage .bdva-stat span{display:block;font-size:10px;font-weight:700;color:var(--mut2)}
+#landingPage .bdva-stat b{display:block;font-size:15px;font-weight:800;color:var(--pearl);margin-top:4px;letter-spacing:-.2px;direction:ltr;unicode-bidi:embed;text-align:right}
+#landingPage .bdva-stat b em{font-style:normal;font-size:11px;color:var(--mut)}
+#landingPage .bdva-stat b.pos{color:#6FD8B0}
+#landingPage .bdva-stat b.neg{color:#F08A8A}
+#landingPage .bdva-note{font-size:12px;line-height:1.85;color:var(--mut);background:rgba(7,9,12,.35);border:1px dashed rgba(207,227,242,.16);border-radius:12px;padding:10px 12px}
+#landingPage .bdva-btn{
+  margin-top:auto;width:100%;min-height:44px;border:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:12px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;color:#0A0C10;
+  background:linear-gradient(150deg,#F2E1B8,#D4AF6A 56%,#BC9250);
+  box-shadow:0 16px 34px -18px rgba(212,175,106,.9),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:filter .18s var(--ease),transform .18s var(--ease);
+}
+#landingPage .bdva-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+/* مودال بيانات الدخول */
+#bdViewAccModal{
+  position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(80% 50% at 50% -8%,rgba(159,196,222,.18),transparent 70%),rgba(4,6,9,.9);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-family:'Cairo',sans-serif;direction:rtl;
+}
+#bdViewAccModal.on{display:flex}
+#bdViewAccModal .bdva-panel{
+  position:relative;width:100%;max-width:440px;border-radius:20px;padding:26px 22px 20px;color:#E9F1F9;
+  background:linear-gradient(172deg,#1A222D,#11151C 46%,#0A0D12);
+  border:1px solid rgba(207,227,242,.2);
+  box-shadow:0 54px 120px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07);
+}
+#bdViewAccModal .bdva-x{
+  position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:9px;cursor:pointer;
+  background:rgba(207,227,242,.06);border:1px solid rgba(207,227,242,.16);color:#A6BACB;font-size:14px;line-height:1;
+}
+#bdViewAccModal .bdva-x:hover{background:rgba(207,227,242,.14);color:#F2F7FC}
+#bdViewAccModal .bdva-panel-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+#bdViewAccModal .bdva-panel-h b{display:block;font-size:15px;font-weight:800;color:#CFE3F2}
+#bdViewAccModal .bdva-panel-h i{display:block;font-style:normal;font-size:11px;color:#788C9E;margin-top:3px}
+#bdViewAccModal .bdva-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(207,227,242,.05);border:1px solid rgba(207,227,242,.14);border-radius:11px;padding:10px 12px;margin-bottom:8px}
+#bdViewAccModal .bdva-row span{font-size:11px;color:#788C9E;font-weight:700;white-space:nowrap}
+#bdViewAccModal .bdva-row b{font-size:13.5px;font-weight:800;color:#F2F7FC;direction:ltr;unicode-bidi:embed;text-align:left;flex:1;overflow-wrap:anywhere}
+#bdViewAccModal .bdva-copy{background:rgba(207,227,242,.07);border:1px solid rgba(207,227,242,.2);color:#9FC4DE;border-radius:8px;padding:5px 10px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif;white-space:nowrap}
+#bdViewAccModal .bdva-copy:hover{background:rgba(207,227,242,.14);color:#CFE3F2}
+#bdViewAccModal .bdva-panel-f{margin-top:14px;font-size:10.5px;line-height:1.9;color:#788C9E;border-top:1px solid rgba(207,227,242,.1);padding-top:12px}
+@media (max-width:900px){
+  #landingPage .bdva-grid{grid-template-columns:1fr;max-width:560px}
+  #landingPage .bdva-card{padding:20px 18px 18px}
+}
+</style>
+
+<script>
+/* ============================================================
+   حسابات المشاهدة — لوحة المدير + القسم العام
+   ============================================================ */
+(function(){
+  'use strict';
+
+  function n2(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function i2(v){ var n = parseInt(v, 10); return isFinite(n) ? n : 0; }
+  function money(v){
+    var n = n2(v);
+    var abs = Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:2});
+    return (n < 0 ? '-$' : '$') + abs;
+  }
+  function pct(v){
+    var n = n2(v);
+    return (Math.round(n * 100) / 100) + '%';
+  }
+  function httpUrl(u){
+    u = String(u || '').trim();
+    return /^https?:\/\//i.test(u) ? u : '';
+  }
+
+  /* ==================== لوحة المدير ==================== */
+  if (!state.viewAccounts) state.viewAccounts = [];
+
+  function mapVa(r){
+    return {
+      id: r.id,
+      title: r.title || '',
+      server: r.server_name || '',
+      accountNumber: r.account_number || '',
+      password: r.investor_password || '',
+      broker: r.broker || '',
+      balance: n2(r.balance),
+      profit: n2(r.profit_usd),
+      profitPct: n2(r.profit_percent),
+      winRate: n2(r.win_rate),
+      trades: i2(r.trades_count),
+      note: r.note || '',
+      image: r.image_url || '',
+      sort: i2(r.sort_order),
+      active: r.active !== false
+    };
+  }
+
+  function statBox(label, val){
+    return '<div style="background:var(--surface);border-radius:8px;padding:8px 10px;min-width:0;">'
+      + '<div style="font-size:10.5px;color:var(--muted);font-weight:700;">' + label + '</div>'
+      + '<div style="font-size:12.5px;font-weight:800;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;unicode-bidi:embed;text-align:right;">' + val + '</div>'
+      + '</div>';
+  }
+
+  window.loadViewAccAdmin = async function(){
+    var grid = document.getElementById('vaGrid');
+    if (!grid) return;
+    grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:13px;padding:10px;">بيحمّل...</div>';
+    var rows = await sbGet('view_accounts', '');
+    state.viewAccounts = (rows || []).map(mapVa).sort(function(a, b){ return (a.sort - b.sort) || (b.id - a.id); });
+    window.renderViewAccAdmin();
+    window.updateVaStats();
+  };
+
+  window.updateVaStats = function(){
+    var list = state.viewAccounts || [];
+    var act  = list.filter(function(a){ return a.active; });
+    var sum  = act.reduce(function(s, a){ return s + a.profit; }, 0);
+    var t = document.getElementById('vaStatTotal');
+    var a2 = document.getElementById('vaStatActive');
+    var p = document.getElementById('vaStatProfit');
+    if (t) t.textContent = list.length;
+    if (a2) a2.textContent = act.length;
+    if (p) p.textContent = money(sum);
+  };
+
+  window.renderViewAccAdmin = function(){
+    var grid = document.getElementById('vaGrid');
+    if (!grid) return;
+    var q = (document.getElementById('vaSearch') ? document.getElementById('vaSearch').value : '').toLowerCase().trim();
+    var list = (state.viewAccounts || []).filter(function(a){
+      if (!q) return true;
+      return (a.title + ' ' + a.server + ' ' + a.broker + ' ' + a.accountNumber).toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">'
+        + '<div class="icon">👁</div>'
+        + '<p>' + (q ? 'مفيش نتايج للبحث ده' : 'مفيش حسابات مشاهدة بعد — اضغط «➕ إضافة حساب»') + '</p>'
+        + '<p style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.9;">لو الجدول لسه مش متعمل في Supabase، شغّل ملف <code style="color:var(--gold);">view_accounts.sql</code> الأول.</p>'
+        + '</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function(a){
+      var pCls = a.profit < 0 ? 'color:#f87171' : 'color:#34d399';
+      return '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px;' + (a.active ? '' : 'opacity:.62;') + '">'
+        + '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">'
+        +   '<div style="min-width:0;">'
+        +     '<div style="font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(a.title || 'بدون اسم') + '</div>'
+        +     '<div style="font-size:11.5px;color:var(--muted);margin-top:3px;">' + esc(a.server || '—') + (a.broker ? ' · ' + esc(a.broker) : '') + '</div>'
+        +   '</div>'
+        +   '<span class="badge ' + (a.active ? 'badge-green' : 'badge-blue') + '" style="white-space:nowrap;">' + (a.active ? 'مفعّل' : 'معطّل') + '</span>'
+        + '</div>'
+        + (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" onerror="this.remove()" style="width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--border);">' : '')
+        + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">'
+        +   statBox('رقم الحساب', esc(a.accountNumber || '—'))
+        +   statBox('باسورد المشاهدة', a.password ? '•••••• مسجّل' : 'مش مسجّل')
+        +   statBox('رأس المال', money(a.balance))
+        +   statBox('الربح', '<span style="' + pCls + '">' + (a.profit >= 0 ? '+' : '') + money(a.profit) + '</span>')
+        +   statBox('نسبة الربح', (a.profitPct >= 0 ? '+' : '') + pct(a.profitPct))
+        +   statBox('نسبة النجاح', pct(a.winRate))
+        +   statBox('عدد الصفقات', a.trades)
+        +   statBox('الترتيب', a.sort)
+        + '</div>'
+        + (a.note ? '<div style="font-size:12px;color:var(--muted);background:var(--surface);border-radius:8px;padding:8px 10px;line-height:1.8;">' + esc(a.note) + '</div>' : '')
+        + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">'
+        +   '<button class="btn btn-ghost btn-sm" onclick="openVaModal(' + a.id + ')">✏️ تعديل</button>'
+        +   '<button class="btn btn-ghost btn-sm" onclick="toggleVa(' + a.id + ')">' + (a.active ? '⏸ تعطيل' : '▶️ تفعيل') + '</button>'
+        +   '<button class="btn btn-red btn-sm" onclick="deleteVa(' + a.id + ')">🗑 حذف</button>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+  };
+
+  window.openVaModal = function(id){
+    var a = id ? (state.viewAccounts || []).filter(function(x){ return String(x.id) === String(id); })[0] : null;
+    var set = function(elId, val){ var el = document.getElementById(elId); if (el) el.value = val; };
+    document.getElementById('vaEditId').value = a ? a.id : '';
+    document.getElementById('vaModalTitle').textContent = a ? '✏️ تعديل حساب مشاهدة' : '👁 إضافة حساب مشاهدة';
+    set('vaTitle', a ? a.title : '');
+    set('vaServer', a ? a.server : '');
+    set('vaBroker', a ? a.broker : '');
+    set('vaAccNum', a ? a.accountNumber : '');
+    set('vaPass', a ? a.password : '');
+    set('vaBalance', a ? a.balance : '');
+    set('vaProfit', a ? a.profit : '');
+    set('vaProfitPct', a ? a.profitPct : '');
+    set('vaWinRate', a ? a.winRate : '');
+    set('vaTrades', a ? a.trades : '');
+    set('vaSort', a ? a.sort : 0);
+    set('vaImage', a ? a.image : '');
+    set('vaNote', a ? a.note : '');
+    var chk = document.getElementById('vaActive');
+    if (chk) chk.checked = a ? a.active : true;
+    var err = document.getElementById('vaError');
+    if (err) err.style.display = 'none';
+    openModal('vaModal');
+  };
+
+  window.saveVa = function(){
+    var errEl  = document.getElementById('vaError');
+    var editId = document.getElementById('vaEditId').value;
+    var title  = sanitizeInput(document.getElementById('vaTitle').value, 120);
+    if (!title) {
+      errEl.textContent = '⚠️ اكتب اسم الحساب أو العرض';
+      errEl.style.cssText = 'display:block;color:#f87171;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:8px;';
+      return;
+    }
+    var payload = {
+      title:             title,
+      server_name:       sanitizeInput(document.getElementById('vaServer').value, 120),
+      broker:            sanitizeInput(document.getElementById('vaBroker').value, 80),
+      account_number:    sanitizeInput(document.getElementById('vaAccNum').value, 60),
+      investor_password: document.getElementById('vaPass').value.trim().substring(0, 120),
+      balance:           n2(document.getElementById('vaBalance').value),
+      profit_usd:        n2(document.getElementById('vaProfit').value),
+      profit_percent:    n2(document.getElementById('vaProfitPct').value),
+      win_rate:          n2(document.getElementById('vaWinRate').value),
+      trades_count:      i2(document.getElementById('vaTrades').value),
+      sort_order:        i2(document.getElementById('vaSort').value),
+      image_url:         httpUrl(document.getElementById('vaImage').value),
+      note:              sanitizeInput(document.getElementById('vaNote').value, 400),
+      active:            document.getElementById('vaActive').checked
+    };
+    errEl.style.display = 'none';
+    showLoading(true);
+    (async function(){
+      var row = editId ? await sbPatch('view_accounts', editId, payload) : await sbPost('view_accounts', payload);
+      showLoading(false);
+      if (!row) {
+        errEl.textContent = '⚠️ الحفظ فشل — تأكد إن جدول view_accounts متعمل في Supabase (شغّل view_accounts.sql)';
+        errEl.style.cssText = 'display:block;color:#f87171;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:8px;';
+        return;
+      }
+      closeModal('vaModal');
+      showToast(editId ? '✅ تم تحديث الحساب' : '✅ تم إضافة الحساب');
+      window.loadViewAccAdmin();
+    })();
+  };
+
+  window.toggleVa = function(id){
+    var a = (state.viewAccounts || []).filter(function(x){ return String(x.id) === String(id); })[0];
+    if (!a) return;
+    (async function(){
+      showLoading(true);
+      var row = await sbPatch('view_accounts', id, { active: !a.active });
+      showLoading(false);
+      if (!row) { showToast('⚠️ مش قادر أغيّر الحالة'); return; }
+      a.active = !a.active;
+      window.renderViewAccAdmin();
+      window.updateVaStats();
+      showToast(a.active ? '✅ الحساب اتفعّل' : '⏸ الحساب اتعطّل');
+    })();
+  };
+
+  window.deleteVa = function(id){
+    if (!confirm('حذف حساب المشاهدة ده نهائياً؟')) return;
+    (async function(){
+      showLoading(true);
+      await sbDelete('view_accounts', id);
+      showLoading(false);
+      state.viewAccounts = (state.viewAccounts || []).filter(function(x){ return String(x.id) !== String(id); });
+      window.renderViewAccAdmin();
+      window.updateVaStats();
+      showToast('🗑️ تم الحذف');
+    })();
+  };
+
+  /* ==================== القسم العام ==================== */
+  var _bdVa = [];
+
+  function pEsc(s){
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+
+  function setNav(show){
+    var n = document.getElementById('bdNavViewAcc');
+    if (n) n.style.display = show ? '' : 'none';
+    var f = document.getElementById('bdFootViewAcc');
+    if (f) f.style.display = show ? '' : 'none';
+  }
+
+  function vaCard(a, i){
+    var profit = n2(a.profit_usd), pr = n2(a.profit_percent);
+    var cls = profit < 0 ? 'neg' : 'pos';
+    var html = '<div class="bdva-card">';
+    if (a.image_url && /^https?:\/\//i.test(a.image_url)) {
+      html += '<div class="bdva-img"><img src="' + pEsc(a.image_url) + '" alt="' + pEsc(a.title) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>';
+    }
+    html += '<div class="bdva-head">'
+      + '<div><div class="bdva-name">' + pEsc(a.title || 'حساب مشاهدة') + '</div>'
+      + '<div class="bdva-srv">' + pEsc(a.server_name || '') + (a.broker ? ' · ' + pEsc(a.broker) : '') + '</div></div>'
+      + '<span class="bdva-tag">مشاهدة</span>'
+      + '</div>'
+      + '<div class="bdva-stats">'
+      +   '<div class="bdva-stat"><span>رأس المال</span><b>' + money(a.balance) + '</b></div>'
+      +   '<div class="bdva-stat"><span>الربح</span><b class="' + cls + '">' + (profit >= 0 ? '+' : '') + money(profit) + (pr ? ' <em>(' + (pr >= 0 ? '+' : '') + pct(pr) + ')</em>' : '') + '</b></div>'
+      +   '<div class="bdva-stat"><span>نسبة النجاح</span><b>' + pct(a.win_rate) + '</b></div>'
+      +   '<div class="bdva-stat"><span>عدد الصفقات</span><b>' + i2(a.trades_count) + '</b></div>'
+      + '</div>';
+    if (a.note) html += '<div class="bdva-note">' + pEsc(a.note) + '</div>';
+    if (a.investor_password) html += '<button type="button" class="bdva-btn" onclick="bdVaOpen(' + i + ')">'
+      + '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="4" y="10.5" width="16" height="9.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
+      + 'بيانات الدخول</button>';
+    html += '</div>';
+    return html;
+  }
+
+  function bdVaLoad(){
+    var sec = document.getElementById('bdViewAcc');
+    if (!sec) return;
+    var url = SB_URL + '/view_accounts?select=id,title,server_name,account_number,investor_password,broker,balance,profit_usd,profit_percent,win_rate,trades_count,note,image_url,sort_order'
+      + '&active=eq.true&order=sort_order.asc,id.desc&limit=60';
+    try {
+      fetch(url, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } })
+        .then(function(r){ return r.ok ? r.json() : []; })
+        .then(function(rows){
+          if (!Array.isArray(rows) || !rows.length) { sec.style.display = 'none'; setNav(false); return; }
+          _bdVa = rows;
+          var g = document.getElementById('bdViewAccGrid');
+          if (g) g.innerHTML = rows.map(vaCard).join('');
+          sec.style.display = 'block';
+          var sh = sec.querySelector('.sh');
+          if (sh) { sh.classList.add('in'); sh.style.opacity = '1'; sh.style.transform = 'none'; }
+          setNav(true);
+        })
+        .catch(function(){ sec.style.display = 'none'; setNav(false); });
+    } catch (e) { sec.style.display = 'none'; setNav(false); }
+  }
+
+  window.bdVaReload = bdVaLoad;
+
+  window.bdVaOpen = function(i){
+    var a = _bdVa[i];
+    if (!a) return;
+    var rowsHtml = '';
+    function row(label, val, copyable){
+      if (!val) return '';
+      return '<div class="bdva-row"><span>' + pEsc(label) + '</span><b>' + pEsc(val) + '</b>'
+        + (copyable ? '<button type="button" class="bdva-copy" data-val="' + pEsc(val) + '" onclick="bdVaCopy(this)">📋 نسخ</button>' : '')
+        + '</div>';
+    }
+    rowsHtml += row('رقم الحساب', a.account_number, true);
+    rowsHtml += row('السيرفر', a.server_name, true);
+    rowsHtml += row('باسورد المستثمر', a.investor_password, true);
+    rowsHtml += row('البروكر', a.broker, false);
+    var body = document.getElementById('bdVaBody');
+    var ttl  = document.getElementById('bdVaTitle');
+    if (ttl) ttl.textContent = a.title ? ('بيانات الدخول — ' + a.title) : 'بيانات الدخول';
+    if (body) body.innerHTML = rowsHtml || '<div class="bdva-row"><b>البيانات لسه مش كاملة</b></div>';
+    var m = document.getElementById('bdViewAccModal');
+    if (m) { m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); }
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.bdVaClose = function(){
+    var m = document.getElementById('bdViewAccModal');
+    if (m) { m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); }
+    document.body.style.overflow = '';
+  };
+
+  window.bdVaCopy = function(btn){
+    var val = btn && btn.dataset ? btn.dataset.val : '';
+    if (!val) return;
+    var done = function(){ var o = btn.textContent; btn.textContent = '✅ تم'; setTimeout(function(){ btn.textContent = o; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(done).catch(function(){});
+    } else {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = val; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      } catch (e) {}
+    }
+  };
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') window.bdVaClose();
+  });
+
+  if (document.readyState === 'complete') bdVaLoad();
+  else window.addEventListener('load', bdVaLoad);
+})();
+</script>
+
 </body>
 </html>
